@@ -1,6 +1,6 @@
 package com.qidiangk.xfhj.gateway.gateway.config;
 
-import top.jpower.core.redis.handler.RedisPrefixHandler;
+import com.qidiangk.xfhj.platform.redis.handler.RedisPrefixHandler;
 
 /**
  * jpower-core-redis 3.0.7-xfhj-boot4 只提供了 {@code RedisPrefixHandler} 接口，

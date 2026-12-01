@@ -12,7 +12,7 @@ import com.qidiangk.xfhj.platform.dbs.service.impl.BaseServiceImpl;
 import com.qidiangk.xfhj.platform.dbs.support.Wrappers;
 import com.qidiangk.xfhj.platform.exception.JpowerError;
 import com.qidiangk.xfhj.platform.exception.JpowerAssert;
-import top.jpower.core.redis.cache.CacheUtil;
+import com.qidiangk.xfhj.platform.redis.cache.CacheUtil;
 import com.qidiangk.xfhj.platform.constants.JpowerConstants;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.platform.util.StringUtil;

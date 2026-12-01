@@ -1,3 +1,4 @@
+com.qidiangk.xfhj.platform.argument.SingleBodyConfig
 com.qidiangk.xfhj.platform.dbs.datascope.DataScopeConfig
 com.qidiangk.xfhj.platform.dbs.dictbind.DictBindConfig
 com.qidiangk.xfhj.platform.dbs.config.PlatformMybatisInterceptorConfig

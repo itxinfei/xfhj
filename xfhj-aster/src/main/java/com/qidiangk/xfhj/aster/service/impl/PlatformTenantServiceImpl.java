@@ -19,8 +19,8 @@ import com.qidiangk.xfhj.platform.dbs.tenant.TenantConstant;
 import com.qidiangk.xfhj.platform.dbs.tenant.TenantContextHolder;
 import com.qidiangk.xfhj.platform.exception.JpowerError;
 import com.qidiangk.xfhj.platform.exception.JpowerAssert;
-import top.jpower.core.redis.cache.CacheUtil;
-import top.jpower.core.redis.cache.RedisService;
+import com.qidiangk.xfhj.platform.redis.cache.CacheUtil;
+import com.qidiangk.xfhj.platform.redis.cache.RedisService;
 import com.qidiangk.xfhj.platform.rsp.Pg;
 import com.qidiangk.xfhj.platform.util.Fc;
 

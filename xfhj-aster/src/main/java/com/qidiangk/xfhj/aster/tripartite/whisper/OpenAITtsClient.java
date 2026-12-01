@@ -1,8 +1,8 @@
 package com.qidiangk.xfhj.aster.tripartite.whisper;
 
 import lombok.extern.slf4j.Slf4j;
-import top.jpower.core.asterisk.audio.TtsClient;
-import top.jpower.core.asterisk.audio.TtsResult;
+import com.qidiangk.xfhj.aster.internal.audio.TtsClient;
+import com.qidiangk.xfhj.aster.internal.audio.TtsResult;
 
 import java.io.OutputStream;
 

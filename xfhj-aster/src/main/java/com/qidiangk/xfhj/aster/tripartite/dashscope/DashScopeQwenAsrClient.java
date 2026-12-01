@@ -9,8 +9,8 @@ import com.google.gson.JsonObject;
 import com.qidiangk.xfhj.aster.tripartite.property.DashScopeProperty;
 import lombok.SneakyThrows;
 import lombok.extern.slf4j.Slf4j;
-import top.jpower.core.asterisk.audio.AsrClient;
-import top.jpower.core.asterisk.audio.AsrResult;
+import com.qidiangk.xfhj.aster.internal.audio.AsrClient;
+import com.qidiangk.xfhj.aster.internal.audio.AsrResult;
 import com.qidiangk.xfhj.platform.util.Fc;
 
 import java.io.IOException;

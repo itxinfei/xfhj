@@ -3,7 +3,7 @@ package com.qidiangk.xfhj.system.api.cache.dict;
 import cn.hutool.core.text.StrPool;
 import com.qidiangk.xfhj.common.constants.CacheNames;
 import com.qidiangk.xfhj.common.enums.YYZLEnum;
-import top.jpower.core.redis.cache.CacheUtil;
+import com.qidiangk.xfhj.platform.redis.cache.CacheUtil;
 import com.qidiangk.xfhj.platform.constants.StringPool;
 import com.qidiangk.xfhj.platform.rsp.R;
 import com.qidiangk.xfhj.platform.util.Fc;

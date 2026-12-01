@@ -11,8 +11,8 @@ import com.qidiangk.xfhj.aster.tripartite.dianxin.DianxinTtsClient;
 import com.qidiangk.xfhj.common.enums.ArrayValuable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import top.jpower.core.asterisk.audio.AsrClient;
-import top.jpower.core.asterisk.audio.TtsClient;
+import com.qidiangk.xfhj.aster.internal.audio.AsrClient;
+import com.qidiangk.xfhj.aster.internal.audio.TtsClient;
 
 /**
  * 语音模型 enum

@@ -20,7 +20,7 @@ import com.qidiangk.xfhj.platform.auth.utils.JwtUtil;
 import com.qidiangk.xfhj.platform.auth.utils.ShieldUtil;
 import com.qidiangk.xfhj.platform.dbs.tenant.TenantConstant;
 import com.qidiangk.xfhj.platform.exception.JpowerException;
-import top.jpower.core.redis.cache.RedisService;
+import com.qidiangk.xfhj.platform.redis.cache.RedisService;
 
 import java.util.Collections;
 import java.util.List;

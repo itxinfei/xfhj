@@ -6,7 +6,7 @@ import com.qidiangk.xfhj.aster.dbs.entity.agent.AgentDO;
 import com.qidiangk.xfhj.aster.dbs.entity.agent.AgentProfileDO;
 import com.qidiangk.xfhj.aster.dbs.entity.asterisk.EndpointsDO;
 import com.qidiangk.xfhj.aster.pojo.UserIntent;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
 
 import java.util.List;
 import java.util.Map;

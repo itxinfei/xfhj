@@ -11,8 +11,8 @@ import com.alibaba.dashscope.utils.Constants;
 import com.qidiangk.xfhj.aster.tripartite.property.DashScopeProperty;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import top.jpower.core.asterisk.audio.TtsClient;
-import top.jpower.core.asterisk.audio.TtsResult;
+import com.qidiangk.xfhj.aster.internal.audio.TtsClient;
+import com.qidiangk.xfhj.aster.internal.audio.TtsResult;
 import com.qidiangk.xfhj.platform.util.Fc;
 
 import java.io.IOException;

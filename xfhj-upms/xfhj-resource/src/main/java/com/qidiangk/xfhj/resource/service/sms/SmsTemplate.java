@@ -7,7 +7,7 @@ import com.qidiangk.xfhj.platform.deploy.property.JpowerProperties;
 import com.qidiangk.xfhj.platform.exception.JpowerError;
 import com.qidiangk.xfhj.platform.exception.JpowerAssert;
 import com.qidiangk.xfhj.platform.exception.JpowerException;
-import top.jpower.core.redis.cache.RedisService;
+import com.qidiangk.xfhj.platform.redis.cache.RedisService;
 import com.qidiangk.xfhj.platform.constants.JpowerConstants;
 import com.qidiangk.xfhj.platform.util.*;
 

@@ -4,7 +4,7 @@ import cn.hutool.core.util.StrUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Lookup;
 import org.springframework.stereotype.Service;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.aster.handler.nodes.NodeGranterFactory;
 import com.qidiangk.xfhj.aster.handler.nodes.NodeState;

@@ -7,10 +7,10 @@ import cn.hutool.core.util.PhoneUtil;
 import cn.hutool.core.util.StrUtil;
 import lombok.Data;
 import org.springframework.expression.EvaluationContext;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
-import top.jpower.core.asterisk.utils.AgiContext;
-import top.jpower.core.asterisk.utils.support.FutureConcurrentHashMap;
-import top.jpower.core.asterisk.utils.support.FutureEvaluationContext;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.utils.AgiContext;
+import com.qidiangk.xfhj.aster.internal.utils.support.FutureConcurrentHashMap;
+import com.qidiangk.xfhj.aster.internal.utils.support.FutureEvaluationContext;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.aster.utils.IdcardUtil;
 

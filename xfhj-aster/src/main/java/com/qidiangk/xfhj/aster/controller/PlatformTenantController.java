@@ -13,7 +13,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import top.jpower.core.boot.controller.BaseController;
+import com.qidiangk.xfhj.platform.controller.BaseController;
 import com.qidiangk.xfhj.platform.rsp.Pg;
 import com.qidiangk.xfhj.platform.rsp.R;
 

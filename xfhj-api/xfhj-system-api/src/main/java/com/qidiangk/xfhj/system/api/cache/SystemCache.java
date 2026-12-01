@@ -2,7 +2,7 @@ package com.qidiangk.xfhj.system.api.cache;
 
 import com.qidiangk.xfhj.system.api.dto.*;
 import com.qidiangk.xfhj.common.constants.CacheNames;
-import top.jpower.core.redis.cache.CacheUtil;
+import com.qidiangk.xfhj.platform.redis.cache.CacheUtil;
 import com.qidiangk.xfhj.platform.constants.StringPool;
 import com.qidiangk.xfhj.platform.rsp.R;
 import com.qidiangk.xfhj.platform.util.Fc;

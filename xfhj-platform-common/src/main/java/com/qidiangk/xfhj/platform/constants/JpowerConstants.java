@@ -56,4 +56,3 @@ public class JpowerConstants {
     public static final String HEADER_MENU = "Menu-Code";
 
 }
-

@@ -23,7 +23,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
 import com.qidiangk.xfhj.platform.dbs.service.impl.BaseServiceImpl;
 import com.qidiangk.xfhj.platform.dbs.support.Wrappers;
 import com.qidiangk.xfhj.platform.exception.JpowerError;

@@ -18,7 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import com.qidiangk.xfhj.platform.auth.annotation.Function;
 import com.qidiangk.xfhj.platform.auth.annotation.Menu;
-import top.jpower.core.boot.controller.BaseController;
+import com.qidiangk.xfhj.platform.controller.BaseController;
 import com.qidiangk.xfhj.platform.dbs.support.Wrappers;
 import com.qidiangk.xfhj.platform.exception.JpowerError;
 import com.qidiangk.xfhj.platform.exception.JpowerAssert;

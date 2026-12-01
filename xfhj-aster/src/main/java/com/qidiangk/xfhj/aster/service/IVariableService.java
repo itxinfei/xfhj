@@ -6,7 +6,7 @@ import com.qidiangk.xfhj.aster.pojo.dto.VariableInfoDTO;
 import com.qidiangk.xfhj.aster.pojo.vo.variable.AgentVariableQueryVO;
 import com.qidiangk.xfhj.aster.pojo.vo.variable.VariableListVO;
 import com.qidiangk.xfhj.aster.pojo.vo.variable.VariableSelectVO;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
 import com.qidiangk.xfhj.platform.dbs.service.BaseService;
 import com.qidiangk.xfhj.platform.rsp.Pg;
 

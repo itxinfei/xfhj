@@ -10,9 +10,9 @@ import org.asteriskjava.manager.event.OriginateResponseEvent;
 import org.asteriskjava.manager.event.OriginateSuccessEvent;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import top.jpower.core.asterisk.ami.annotation.AmiEvent;
-import top.jpower.core.asterisk.ami.annotation.AmiListener;
-import top.jpower.core.asterisk.ami.listener.EventAbstractListener;
+import com.qidiangk.xfhj.aster.internal.ami.annotation.AmiEvent;
+import com.qidiangk.xfhj.aster.internal.ami.annotation.AmiListener;
+import com.qidiangk.xfhj.aster.internal.ami.listener.EventAbstractListener;
 import com.qidiangk.xfhj.platform.util.Fc;
 
 import java.time.LocalDateTime;

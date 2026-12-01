@@ -7,7 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.expression.Expression;
 import org.springframework.expression.spel.standard.SpelExpressionParser;
 import org.springframework.stereotype.Component;
-import top.jpower.core.asterisk.utils.AgiContext;
+import com.qidiangk.xfhj.aster.internal.utils.AgiContext;
 import com.qidiangk.xfhj.platform.util.support.JpowerSpelExpressionParser;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.aster.handler.nodes.NodeContext;

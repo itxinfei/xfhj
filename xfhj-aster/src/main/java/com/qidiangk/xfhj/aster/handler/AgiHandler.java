@@ -26,10 +26,10 @@ import org.redisson.api.RedissonClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
-import top.jpower.core.asterisk.agi.annotation.Agi;
-import top.jpower.core.asterisk.agi.fastagi.AgiAbstractScript;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
-import top.jpower.core.asterisk.utils.AgiContext;
+import com.qidiangk.xfhj.aster.internal.agi.annotation.Agi;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.AgiAbstractScript;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.utils.AgiContext;
 import com.qidiangk.xfhj.platform.dbs.tenant.TenantBroker;
 import com.qidiangk.xfhj.platform.util.Fc;
 

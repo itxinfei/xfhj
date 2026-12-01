@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.qidiangk.xfhj.platform.auth.utils.ShieldUtil;
-import top.jpower.core.boot.controller.BaseController;
+import com.qidiangk.xfhj.platform.controller.BaseController;
 import com.qidiangk.xfhj.platform.rsp.R;
 import com.qidiangk.xfhj.platform.util.BeanUtil;
 import com.qidiangk.xfhj.platform.util.Fc;

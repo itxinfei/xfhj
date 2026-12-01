@@ -14,8 +14,8 @@ import org.asteriskjava.fastagi.AgiHangupException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
-import top.jpower.core.asterisk.properties.AsteriskMediaProperties;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.properties.AsteriskMediaProperties;
 import com.qidiangk.xfhj.platform.deploy.property.JpowerProperties;
 import com.qidiangk.xfhj.platform.util.Fc;
 

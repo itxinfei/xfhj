@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 import com.qidiangk.xfhj.common.validated.group.Validation;
 import com.qidiangk.xfhj.platform.auth.annotation.Function;
 import com.qidiangk.xfhj.platform.auth.annotation.Menu;
-import top.jpower.core.boot.controller.BaseController;
+import com.qidiangk.xfhj.platform.controller.BaseController;
 import com.qidiangk.xfhj.platform.constants.JpowerConstants;
 import com.qidiangk.xfhj.platform.rsp.R;
 import com.qidiangk.xfhj.platform.util.Fc;

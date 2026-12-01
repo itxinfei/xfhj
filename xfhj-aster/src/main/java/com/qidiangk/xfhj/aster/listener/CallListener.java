@@ -10,8 +10,8 @@ import com.qidiangk.xfhj.aster.utils.AsteriskChannelName;
 import lombok.extern.slf4j.Slf4j;
 import org.asteriskjava.manager.event.AbstractChannelEvent;
 import org.asteriskjava.manager.event.ManagerEvent;
-import top.jpower.core.asterisk.ami.listener.LinkedEventListener;
-import top.jpower.core.asterisk.properties.AsteriskAmiProperties;
+import com.qidiangk.xfhj.aster.internal.ami.listener.LinkedEventListener;
+import com.qidiangk.xfhj.aster.internal.properties.AsteriskAmiProperties;
 import com.qidiangk.xfhj.platform.dbs.tenant.TenantBroker;
 import com.qidiangk.xfhj.platform.util.Fc;
 

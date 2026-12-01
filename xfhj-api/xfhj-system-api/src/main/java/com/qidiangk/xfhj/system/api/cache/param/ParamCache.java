@@ -5,7 +5,7 @@ import com.qidiangk.xfhj.system.api.feign.ParamsClient;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.platform.util.SpringUtil;
 import com.qidiangk.xfhj.common.constants.CacheNames;
-import top.jpower.core.redis.cache.CacheUtil;
+import com.qidiangk.xfhj.platform.redis.cache.CacheUtil;
 
 /**
  * 系统参数缓存

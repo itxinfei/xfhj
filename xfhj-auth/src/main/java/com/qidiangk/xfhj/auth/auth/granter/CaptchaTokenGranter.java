@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import com.qidiangk.xfhj.common.constants.CacheNames;
 import com.qidiangk.xfhj.platform.exception.throwable.BusinessException;
-import top.jpower.core.redis.cache.RedisService;
+import com.qidiangk.xfhj.platform.redis.cache.RedisService;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.platform.util.StringUtil;
 import com.qidiangk.xfhj.auth.auth.AuthUserInfo;

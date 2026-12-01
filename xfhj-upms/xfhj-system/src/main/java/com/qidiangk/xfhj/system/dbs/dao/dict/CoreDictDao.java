@@ -12,7 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 import com.qidiangk.xfhj.common.enums.YN01Enum;
 import com.qidiangk.xfhj.platform.auth.utils.ShieldUtil;
-import top.jpower.core.dbs.config.datasource.DefaultDataSourceProcessor;
+import com.qidiangk.xfhj.platform.dbs.config.datasource.DefaultDataSourceProcessor;
 import com.qidiangk.xfhj.platform.dbs.service.JpowerServiceImpl;
 import com.qidiangk.xfhj.platform.dbs.support.Wrappers;
 import com.qidiangk.xfhj.platform.rsp.Pg;

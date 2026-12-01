@@ -7,7 +7,7 @@ import com.qidiangk.xfhj.platform.dbs.service.impl.BaseServiceImpl;
 import com.qidiangk.xfhj.platform.exception.JpowerError;
 import com.qidiangk.xfhj.platform.exception.JpowerAssert;
 import com.qidiangk.xfhj.platform.exception.JpowerException;
-import top.jpower.core.redis.cache.CacheUtil;
+import com.qidiangk.xfhj.platform.redis.cache.CacheUtil;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.system.dbs.dao.role.CoreFunctionDao;
 import com.qidiangk.xfhj.system.dbs.dao.role.CoreRoleFunctionDao;

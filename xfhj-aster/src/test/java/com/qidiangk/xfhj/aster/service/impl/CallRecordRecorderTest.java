@@ -17,7 +17,7 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
 
 import java.util.Date;
 import java.util.HashMap;

@@ -6,7 +6,7 @@ import cn.hutool.core.util.StrUtil;
 import cn.hutool.extra.spring.SpringUtil;
 import com.alibaba.nls.client.AccessToken;
 import lombok.extern.slf4j.Slf4j;
-import top.jpower.core.redis.cache.RedisService;
+import com.qidiangk.xfhj.platform.redis.cache.RedisService;
 import com.qidiangk.xfhj.aster.tripartite.property.AliProperty;
 
 import java.io.IOException;

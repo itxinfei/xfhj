@@ -5,10 +5,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
-import top.jpower.core.redis.handler.JpowerRedisTemplate;
-import top.jpower.core.redis.handler.RedisPrefixHandler;
-import top.jpower.core.redis.properties.RedisProperties;
-import top.jpower.core.redis.serializer.CodecRedisSerializer;
+import com.qidiangk.xfhj.platform.redis.handler.JpowerRedisTemplate;
+import com.qidiangk.xfhj.platform.redis.handler.RedisPrefixHandler;
+import com.qidiangk.xfhj.platform.redis.properties.RedisProperties;
+import com.qidiangk.xfhj.platform.redis.serializer.CodecRedisSerializer;
 
 /**
  * Spring Boot 4 将 Redis 自动配置拆到 spring-boot-data-redis 后，jpower-core-redis

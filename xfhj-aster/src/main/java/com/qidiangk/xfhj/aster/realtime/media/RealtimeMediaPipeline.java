@@ -1,10 +1,10 @@
 package com.qidiangk.xfhj.aster.realtime.media;
 
 import lombok.extern.slf4j.Slf4j;
-import top.jpower.core.asterisk.media.AudioPacer;
-import top.jpower.core.asterisk.media.AudioSocketProtocol;
-import top.jpower.core.asterisk.media.MediaStreamPlayer;
-import top.jpower.core.asterisk.media.MediaStreamSession;
+import com.qidiangk.xfhj.aster.internal.media.AudioPacer;
+import com.qidiangk.xfhj.aster.internal.media.AudioSocketProtocol;
+import com.qidiangk.xfhj.aster.internal.media.MediaStreamPlayer;
+import com.qidiangk.xfhj.aster.internal.media.MediaStreamSession;
 import com.qidiangk.xfhj.platform.util.Fc;
 
 import java.io.ByteArrayOutputStream;

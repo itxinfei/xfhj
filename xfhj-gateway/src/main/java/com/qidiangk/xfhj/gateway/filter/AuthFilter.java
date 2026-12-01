@@ -27,7 +27,7 @@ import reactor.core.publisher.Mono;
 import com.qidiangk.xfhj.common.constants.CacheNames;
 import com.qidiangk.xfhj.platform.auth.properties.AuthProperties;
 import com.qidiangk.xfhj.platform.auth.utils.JwtUtil;
-import top.jpower.core.redis.cache.RedisService;
+import com.qidiangk.xfhj.platform.redis.cache.RedisService;
 import com.qidiangk.xfhj.platform.constants.StringPool;
 import com.qidiangk.xfhj.platform.constants.TokenConstant;
 import com.qidiangk.xfhj.platform.util.ChainMap;

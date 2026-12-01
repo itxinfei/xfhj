@@ -11,7 +11,7 @@ import com.qidiangk.xfhj.resource.service.ResourceFileService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import com.qidiangk.xfhj.platform.dbs.service.impl.BaseServiceImpl;
-import top.jpower.core.redis.cache.CacheUtil;
+import com.qidiangk.xfhj.platform.redis.cache.CacheUtil;
 import com.qidiangk.xfhj.platform.rsp.Pg;
 import com.qidiangk.xfhj.platform.util.Fc;
 

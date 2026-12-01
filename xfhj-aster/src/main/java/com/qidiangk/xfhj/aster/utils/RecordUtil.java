@@ -6,7 +6,7 @@ import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RMapCache;
 import org.redisson.api.RedissonClient;
-import top.jpower.core.asterisk.properties.AsteriskMediaProperties;
+import com.qidiangk.xfhj.aster.internal.properties.AsteriskMediaProperties;
 import com.qidiangk.xfhj.platform.deploy.property.JpowerProperties;
 import com.qidiangk.xfhj.platform.util.Fc;
 import com.qidiangk.xfhj.platform.util.SpringUtil;

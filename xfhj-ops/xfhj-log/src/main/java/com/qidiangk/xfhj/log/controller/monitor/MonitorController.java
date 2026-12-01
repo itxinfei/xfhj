@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.qidiangk.xfhj.platform.auth.annotation.Function;
 import com.qidiangk.xfhj.platform.auth.annotation.Menu;
-import top.jpower.core.boot.controller.BaseController;
+import com.qidiangk.xfhj.platform.controller.BaseController;
 import com.qidiangk.xfhj.platform.dbs.support.WrapperKeyword;
 import com.qidiangk.xfhj.platform.dbs.support.Wrappers;
 import com.qidiangk.xfhj.platform.constants.ImportExportConstants;

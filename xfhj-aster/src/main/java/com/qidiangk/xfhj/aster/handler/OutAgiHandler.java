@@ -17,11 +17,11 @@ import lombok.extern.slf4j.Slf4j;
 import org.asteriskjava.fastagi.AgiException;
 import org.redisson.api.RedissonClient;
 import org.springframework.stereotype.Component;
-import top.jpower.core.asterisk.agi.annotation.Agi;
-import top.jpower.core.asterisk.agi.fastagi.AgiAbstractScript;
-import top.jpower.core.asterisk.agi.fastagi.support.AgiSupport;
-import top.jpower.core.asterisk.properties.AsteriskMediaProperties;
-import top.jpower.core.asterisk.utils.AgiContext;
+import com.qidiangk.xfhj.aster.internal.agi.annotation.Agi;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.AgiAbstractScript;
+import com.qidiangk.xfhj.aster.internal.agi.fastagi.support.AgiSupport;
+import com.qidiangk.xfhj.aster.internal.properties.AsteriskMediaProperties;
+import com.qidiangk.xfhj.aster.internal.utils.AgiContext;
 import com.qidiangk.xfhj.platform.deploy.property.JpowerProperties;
 import com.qidiangk.xfhj.platform.util.Fc;
 
