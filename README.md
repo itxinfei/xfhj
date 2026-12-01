@@ -5,6 +5,15 @@
 
   <h3>心飞呼叫 · 开源 AI 呼叫中心</h3>
   <p><strong>Asterisk 22 内核 · AI 与人工同一条通话链 · 多租户运营台 · 单仓单包交付</strong></p>
+<p>
+  <b>GitHub Pages</b>　
+  <a href="https://itxinfei.github.io/xfhj/"><b>🌐 官网</b></a>
+</p>
+
+<p>
+  <b>Cloudflare</b>　
+  <a href="https://xfhj.pages.dev/"><b>🌐 官网</b></a>
+</p>
 
   <p>
     <a href="https://gitee.com/itxinfei/xfhj"><img src="https://img.shields.io/badge/Gitee-xfhj-c71d23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee"></a>
