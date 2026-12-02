@@ -5,15 +5,6 @@
 
   <h3>心飞呼叫 · 开源 AI 呼叫中心</h3>
   <p><strong>Asterisk 22 内核 · AI 与人工同一条通话链 · 多租户运营台 · 单仓单包交付</strong></p>
-<p>
-  <b>GitHub Pages</b>　
-  <a href="https://itxinfei.github.io/xfhj/"><b>🌐 官网</b></a>
-</p>
-
-<p>
-  <b>Cloudflare</b>　
-  <a href="https://xfhj.pages.dev/"><b>🌐 官网</b></a>
-</p>
 
   <p>
     <a href="https://gitee.com/itxinfei/xfhj"><img src="https://img.shields.io/badge/Gitee-xfhj-c71d23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee"></a>
@@ -23,6 +14,18 @@
     <img src="https://img.shields.io/badge/Asterisk-22%20LTS-0ea5e9?style=flat-square" alt="Asterisk">
     <img src="https://img.shields.io/badge/Vue-3.5-42b883?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue">
     <img src="https://img.shields.io/badge/status-v1.0.9%20%C2%B7%20alpha-f59e0b?style=flat-square" alt="Status">
+  </p>
+
+  <p>
+    <b>GitHub Pages</b>
+    <a href="https://itxinfei.github.io/xfhj/"><b>🌐 官网</b></a> ·
+    <a href="https://itxinfei.github.io/xfhj/demo/admin/"><b>🖥 后台演示</b></a> ·
+    <a href="https://itxinfei.github.io/xfhj/demo/admin/softphone.html"><b>📞 H5 软电话</b></a>
+    <br>
+    <b>Cloudflare</b>
+    <a href="https://itxinfei-xfhj.pages.dev/xfhj/"><b>🌐 官网</b></a> ·
+    <a href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/"><b>🖥 后台演示</b></a> ·
+    <a href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/softphone.html"><b>📞 H5 软电话</b></a>
   </p>
 
   <p>

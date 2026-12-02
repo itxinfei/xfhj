@@ -1,0 +1,1 @@
+var e={active:`green`,running:`blue`,pending:`orange`,inactive:`default`,error:`red`},t={0:e.inactive,1:e.active,2:e.running,3:e.pending,4:e.pending},n={0:e.pending,1:e.running,2:e.inactive},r={0:e.pending,1:e.inactive,2:e.running};function i(t){return t===!1||t===0?e.inactive:e.active}export{i,n,t as r,r as t};

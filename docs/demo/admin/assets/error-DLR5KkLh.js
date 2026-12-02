@@ -1,0 +1,1 @@
+import{h as e}from"./main-B6wS-7MI.js";function t(t,n=`请求失败，请稍后重试`){if(t instanceof e||t instanceof Error)return t.message||n;if(t&&typeof t==`object`){let e=t;if(typeof e.msg==`string`&&e.msg)return e.msg;if(typeof e.message==`string`&&e.message)return e.message}return n}export{t};

@@ -3,469 +3,1045 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>心飞呼叫 · XINFEI CALL CENTER — Asterisk 22 内核的 AI 呼叫中心</title>
+<title>心飞呼叫 · XINFEI CALL CENTER｜Asterisk 22 内核的 AI 呼叫中心</title>
 <meta name="description" content="心飞呼叫（xfhj）：开源 AI 呼叫中心。Asterisk 22 LTS 内核，AI 与人工坐席共用一条通话链，多租户物理资源级隔离。JDK 25 + Spring Boot 4.0.10，17 个 Maven 模块、110 条接口路由、21 项多租户断言，Apache-2.0。">
+<meta name="theme-color" content="#071628">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201024%201024%22%20width%3D%221024%22%20height%3D%221024%22%3E%0A%20%20%0A%20%20%3Cdefs%3E%3Cmask%20id%3D%22markCut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%221024%22%20height%3D%221024%22%3E%3Cpath%20fill%3D%22%23fff%22%20d%3D%22M512%20908C356%20786%20176%20648%20128%20500%20100%20404%20122%20296%20210%20242%20298%20188%20412%20214%20474%20310L512%20372%20550%20310C612%20214%20726%20188%20814%20242%20902%20296%20924%20404%20896%20500%20848%20648%20668%20786%20512%20908Z%22%2F%3E%3Cpath%20fill%3D%22%23000%22%20d%3D%22M512%20346L664%20548H560V792H464V548H360Z%22%2F%3E%3C%2Fmask%3E%3C%2Fdefs%3E%0A%20%20%3Crect%20width%3D%221024%22%20height%3D%221024%22%20rx%3D%22220%22%20fill%3D%22%2300D1C1%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate%28252%20252%29%20scale%280.5078125%29%22%3E%3Cpath%20fill%3D%22%23ffffff%22%20mask%3D%22url%28%23markCut%29%22%20d%3D%22M512%20908C356%20786%20176%20648%20128%20500%20100%20404%20122%20296%20210%20242%20298%20188%20412%20214%20474%20310L512%20372%20550%20310C612%20214%20726%20188%20814%20242%20902%20296%20924%20404%20896%20500%20848%20648%20668%20786%20512%20908Z%22%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="心飞仓储 · XINFEI WMS">
+<meta property="og:title" content="心飞仓储 WMS｜多租户仓储执行系统">
+<meta property="og:description" content="入库 / 上架 / 拣货 / 交接 / 盘点 / 库存 / PDA / AI / IoT。库存三口径不超卖，缺货不堵单，PDA 五流程可离线。">
+<meta property="og:url" content="https://itxinfei.github.io/xfhj/">
+<meta property="og:image" content="https://itxinfei.github.io/xfhj/og-cover.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="心飞仓储 WMS 首屏：从入库单到库存流水，一套跑得通的 WMS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="心飞仓储 WMS｜多租户仓储执行系统">
+<meta name="twitter:description" content="库存三口径不超卖，缺货不堵单，PDA 五流程可离线。">
+<meta name="twitter:image" content="https://itxinfei.github.io/xfhj/og-cover.png">
+<meta name="application-name" content="心飞仓储 WMS">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"心飞仓储 XINFEI WMS","applicationCategory":"BusinessApplication","operatingSystem":"Web, Android, iOS","description":"多租户仓储执行系统：入库、上架、拣货、交接、盘点、库存三口径，PDA 五流程离线可用，AI 只读工具与 IoT 接入。","license":"https://www.apache.org/licenses/LICENSE-2.0","codeRepository":"https://gitee.com/itxinfei/xfhj","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
 <style>
+/* Hallmark · checked · genre: modern-minimal · redesign: full · hero: Custom · nav: edge-aligned · footer: mast · fonts: --sans / --mono */
+/* Hallmark · pre-emit critique: P5 H4 E5 S4 R5 V4 · weakest: H, 首屏右侧示意图与文案原非同轴，改为一屏居中 */
+/* Hallmark · dismissed 59 · 计数含 header 与 footer，正文只有八段，每段对应一类独立事实，合并即丢分支 */
 :root{
-  --bg:#07162B;
-  --surface:#0B1F3A;
-  --surface-2:#12294A;
-  --surface-3:#0E2440;
-  --line:#1E3A5F;
-  --line-soft:#16304F;
-  --brand:#00D1C1;
-  --brand-2:#4FE3D6;
-  --brand-dark:#00968C;
-  --amber:#FFC24B;
-  --text:#EAF6F8;
-  --muted:#8FB0C4;
-  --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:24px;--space-6:32px;--space-7:48px;--space-8:64px;--space-9:96px;
-  --radius-sm:4px;--radius-md:6px;--radius-lg:10px;
-  --font-sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
-  --font-mono:ui-monospace,"JetBrains Mono",Consolas,monospace;
+  /* 中性 */
+  --bg:#071628;
+  --bg-soft:#0B1F3A;
+  --bg-deep:#102A4A;
+  --ink:#F2F7FB;
+  --ink-2:#DDE9F3;
+  --body:#B7C9DA;
+  --muted:#8DA4B8;
+  --line:#1B3350;
+  --line-2:#27445F;
+  --ink-inv:#071628;
+  /* 主色：仓储琥珀 */
+  --amber:#00D1C1;
+  --amber-strong:#0FA79A;
+  --amber-ink:#6EE7DC;
+  --amber-soft:#0D3441;
+  /* 辅助：工程蓝 */
+  --brand:#3E7BFA;
+  --brand-soft:#102A4A;
+  --gitee:#C71D23;
+  --gh:#181717;
+  --cf:#F38020;
+  /* 遮罩灰度：仅 SVG mask 内部使用 */
+  --mask-on:#FFFFFF; --mask-off:#000000;
+  --ok:#1F8A5B;
+  --red:#BE3A2C;
+  --code-bg:#051220;
+  --code-ink:#C9E3F0;
+  /* 焦点环：浅底深环，深底白环，两套都过 3:1 */
+  --focus:#00D1C1;
+  --focus-inv:#FFFFFF;
+
+  --sans:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:ui-monospace,"JetBrains Mono",Consolas,monospace;
+
+  --fs-12:12px; --fs-13:13px; --fs-14:14px; --fs-15:15px; --fs-16:16px;
+  --fs-18:18px; --fs-20:20px; --fs-24:24px; --fs-28:28px; --fs-32:32px;
+  --fs-40:40px; --fs-44:44px; --fs-52:52px; --fs-64:64px;
+
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px;
+  --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px; --sp-24:96px;
+
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-pill:999px;
+  --tap:44px;
+  /* 全站唯一列间距 */
+  --gap-grid:24px;
+  /* 视口里被吸顶顶栏占掉的高度 */
+  --chrome:65px;
+  --shadow-card:0 1px 2px rgba(13,27,38,.04), 0 8px 24px rgba(13,27,38,.06);
+  --maxw:1160px;
 }
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-sans);font-size:16px;line-height:1.7;max-width:100%;overflow-x:clip}
-h1,h2,h3,h4{margin:0;line-height:1.25;font-weight:700}
-p{margin:0}
-a{color:inherit}
-code,pre{font-family:var(--font-mono)}
-:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:var(--radius-sm)}
-.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#04211F;padding:var(--space-3) var(--space-4);z-index:20}
-.skip:focus{left:var(--space-4);top:var(--space-4)}
-
-.container{width:100%;max-width:1120px;margin-inline:auto;padding-inline:var(--space-5)}
-
-/* ---------- 顶栏 ---------- */
-.topbar{position:sticky;top:0;z-index:10;background:rgba(7,22,43,.95);border-bottom:1px solid var(--line)}
-.topbar-inner{display:flex;align-items:center;gap:var(--space-5);padding-block:var(--space-3);flex-wrap:wrap}
-.brandmark{display:flex;align-items:center;gap:var(--space-3);text-decoration:none;min-width:0}
-.brandmark .glyph{width:32px;height:32px;flex:0 0 auto;border:1px solid var(--brand);border-radius:var(--radius-sm);
-  display:grid;place-items:center;color:var(--brand);background:var(--surface)}
-.brandmark .glyph svg{display:block}
-.brandmark .name{font-weight:700;letter-spacing:.02em;white-space:nowrap}
-.brandmark .name small{display:block;font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.12em;font-weight:400}
-.navlinks{display:flex;gap:var(--space-4);margin-left:auto;flex-wrap:wrap}
-.navlinks a{color:var(--muted);text-decoration:none;font-size:14px;padding-block:var(--space-1);border-bottom:1px solid transparent}
-.navlinks a:hover{color:var(--brand);border-bottom-color:var(--brand)}
-.topacts{display:flex;gap:var(--space-2);flex-wrap:wrap}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);min-height:40px;
-  padding:var(--space-2) var(--space-4);border-radius:var(--radius-md);border:1px solid transparent;
-  font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;font-family:inherit;line-height:1.4}
-.btn-primary{background:var(--brand);color:#04211F}
-.btn-primary:hover{background:var(--brand-2)}
-.btn-ghost{border-color:var(--brand);color:var(--brand);background:transparent}
-.btn-ghost:hover{background:var(--surface-2);color:var(--brand-2)}
-.btn-line{border-color:var(--line);color:var(--text);background:var(--surface)}
-.btn-line:hover{border-color:var(--brand);color:var(--brand)}
-.btn-sm{min-height:32px;padding:var(--space-1) var(--space-3);font-size:13px;border-radius:var(--radius-sm)}
-
-/* ---------- Hero ---------- */
-.hero{padding-block:var(--space-8) var(--space-7);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
-  background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(circle at 70% 30%,#000 0,transparent 70%);
-          mask-image:radial-gradient(circle at 70% 30%,#000 0,transparent 70%)}
-.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:var(--space-7);align-items:center}
-.kicker{display:inline-block;border:1px solid var(--brand);color:var(--brand);border-radius:var(--radius-sm);
-  font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;padding:var(--space-1) var(--space-3);background:var(--surface)}
-.hero h1{font-size:42px;letter-spacing:-.01em;margin-block:var(--space-4) var(--space-5)}
-.hero h1 em{font-style:normal;color:var(--brand)}
-.lead{color:var(--muted);font-size:16.5px;max-width:56ch}
-.dual{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin-block:var(--space-5);
-  padding:var(--space-3) var(--space-4);border:1px dashed var(--line);border-radius:var(--radius-md);background:rgba(11,31,58,.7);
-  font-family:var(--font-mono);font-size:13px;color:var(--muted)}
-.dual a{color:var(--brand);text-decoration:none;border-bottom:1px dotted var(--brand)}
-.dual a:hover{color:var(--brand-2)}
-.hero-cta{display:flex;gap:var(--space-3);flex-wrap:wrap;margin-bottom:var(--space-6)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);max-width:560px}
-.stat{border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);padding:var(--space-3) var(--space-4)}
-.stat b{display:block;font-family:var(--font-mono);font-size:30px;font-weight:700;color:var(--brand);line-height:1.1}
-.stat span{font-size:13px;color:var(--muted)}
-
-.signal-figure{margin:0}
-.panel{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);padding:var(--space-4)}
-.panel svg{display:block;width:100%;height:auto}
-.chain{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-3)}
-.chain span{font-family:var(--font-mono);font-size:12px;color:var(--brand);border:1px solid var(--line);
-  border-radius:var(--radius-sm);padding:var(--space-1) var(--space-2);background:var(--surface-2)}
-.chain i{color:var(--muted);font-style:normal;font-family:var(--font-mono);font-size:12px;align-self:center}
-figcaption{margin-top:var(--space-3);font-size:12.5px;color:var(--muted)}
-
-/* ---------- 区块 ---------- */
-.section{padding-block:var(--space-8)}
-.section + .section{border-top:1px solid var(--line)}
-.section-head{max-width:780px;margin-bottom:var(--space-6)}
-.section-head .no{font-family:var(--font-mono);font-size:13px;letter-spacing:.18em;color:var(--brand)}
-.section-head h2{font-size:29px;margin-block:var(--space-3) var(--space-4)}
-.section-head p{color:var(--muted);font-size:15.5px}
-
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)}
-.card:hover{border-color:var(--brand);background:var(--surface-2)}
-.card .tag{font-family:var(--font-mono);font-size:11px;letter-spacing:.16em;color:var(--brand);text-transform:uppercase}
-.card h3{font-size:17.5px}
-.card p{color:var(--muted);font-size:14.5px}
-.card p strong{color:var(--text);font-weight:600}
-
-/* ---------- 业务链路 ---------- */
-.pipe{margin:0;padding:0;list-style:none}
-.pipe-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-6);margin-bottom:var(--space-6)}
-.pipe-row:last-child{margin-bottom:0}
-.pipe-title{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-4)}
-.pipe-title .dot{width:10px;height:10px;border-radius:50%;background:var(--brand);flex:0 0 auto}
-.pipe-title .dot.out{background:var(--amber)}
-.pipe-title h3{font-size:16px;font-family:var(--font-mono);letter-spacing:.06em;color:var(--text)}
-.nodes{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
-.node{font-size:13px;border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--space-2) var(--space-3);
-  background:var(--surface-2);color:var(--text);font-family:var(--font-mono)}
-.node.key{border-color:var(--brand);color:var(--brand)}
-.node.out{border-color:var(--amber);color:var(--amber)}
-.arrow{color:var(--muted);font-family:var(--font-mono);font-size:13px}
-
-/* ---------- 技术栈 ---------- */
-.badges{display:flex;flex-wrap:wrap;gap:var(--space-2)}
-.badge{font-family:var(--font-mono);font-size:13px;color:var(--brand);background:transparent;
-  border:1px solid var(--brand);border-radius:var(--radius-sm);padding:var(--space-1) var(--space-3)}
-.badge:hover{background:var(--surface-2);color:var(--brand-2)}
-.badge.neutral{color:var(--muted);border-color:var(--line)}
-.badge.neutral:hover{color:var(--brand);border-color:var(--brand);background:var(--surface-2)}
-
-/* ---------- 快速开始 ---------- */
-.codeblock{border:1px solid var(--brand);border-radius:var(--radius-lg);background:var(--surface);overflow:hidden}
-.codeblock-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-2) var(--space-4);border-bottom:1px solid var(--line);background:var(--surface-2)}
-.codeblock-bar span{font-family:var(--font-mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
-.copy{border:1px solid var(--brand);background:transparent;color:var(--brand);border-radius:var(--radius-sm);
-  font-family:var(--font-mono);font-size:12.5px;padding:var(--space-1) var(--space-3);cursor:pointer;min-height:32px}
-.copy:hover{background:var(--brand);color:#04211F}
-.codeblock pre{margin:0;padding:var(--space-4);overflow-x:auto;color:#D9EEF2;font-size:13.5px;line-height:1.75}
-.codeblock pre .cm{color:#7FA3B8}
-.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-5)}
-.note{border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--space-4);background:var(--surface)}
-.note h3{font-size:14px;color:var(--brand);margin-bottom:var(--space-2);font-family:var(--font-mono);letter-spacing:.06em}
-.note p{font-size:13.5px;color:var(--muted)}
-
-/* ---------- 页脚 ---------- */
-.footer{border-top:1px solid var(--line);padding-block:var(--space-6);background:#04101F}
-.footer-links{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:14px}
-.footer a{color:var(--brand);text-decoration:none;border-bottom:1px solid transparent}
-.footer a:hover{color:var(--brand-2);border-bottom-color:var(--brand)}
-.footer-meta{font-size:12.5px;color:var(--muted);margin-top:var(--space-4);font-family:var(--font-mono)}
-
-/* ---------- 响应式 ---------- */
-@media (max-width:1280px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);gap:var(--space-6)}
-  .signal-figure{max-width:620px}
-  .pipe-row{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--chrome) + var(--sp-4));overflow-x:clip;color-scheme:light}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:var(--sp-4);top:var(--sp-2);z-index:9;background:var(--ink);color:var(--ink-inv);padding:var(--sp-2) var(--sp-4);border-radius:var(--radius-sm);font-size:var(--fs-14);transform:translateY(-200%)}
+.skip-link:focus{transform:none;outline-color:var(--focus)}
+body{
+  background:var(--bg);color:var(--body);
+  font-family:var(--sans);font-size:var(--fs-16);line-height:1.7;
+  -webkit-font-smoothing:antialiased;overflow-x:clip;
 }
-@media (max-width:768px){
-  body{font-size:15px}
-  .container{padding-inline:var(--space-4)}
-  .hero{padding-block:var(--space-7) var(--space-6)}
-  .hero h1{font-size:30px}
-  .lead{font-size:15.5px}
-  .section{padding-block:var(--space-7)}
-  .section-head h2{font-size:23px}
-  .stats{gap:var(--space-3)}
-  .stat b{font-size:22px}
-  .cards{grid-template-columns:minmax(0,1fr)}
-  .notes{grid-template-columns:minmax(0,1fr)}
-  .navlinks{display:none}
-  .dual{font-size:12px}
+a{color:inherit;text-decoration:none}
+p,li,dd{text-wrap:pretty}
+h1,h2{text-wrap:balance}
+img{max-width:100%;height:auto;display:block}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:var(--radius-sm)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--sp-6);width:100%;min-width:0}
+
+/* ============ 平台栏：两个平台的演示站入口，并入顶栏主行 ============ */
+.plat{display:flex;align-items:center;gap:var(--sp-2);flex:0 0 auto;min-width:0}
+.final-cta a:focus-visible{outline-color:var(--focus)}
+
+/* ============ 顶栏 ============ */
+/* 顶栏做成半透明材质：正文从下面滚过，滚动后加一层柔和阴影分开层次 */
+.header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 76%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent);transition:box-shadow .2s ease}
+.header.is-scrolled{box-shadow:0 1px 0 color-mix(in srgb,var(--ink) 6%,transparent),0 10px 30px color-mix(in srgb,var(--ink) 8%,transparent)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .header{background:var(--bg)}
+}
+.header-in{display:flex;align-items:center;gap:var(--sp-6);height:var(--sp-16);min-width:0}
+.brand{display:flex;align-items:center;gap:var(--sp-2);font-weight:800;font-size:var(--fs-16);color:var(--ink);flex:0 0 auto}
+.brand{display:flex;align-items:center;gap:var(--sp-3)}
+.brand-glyph{width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;background:var(--amber);color:var(--ink-inv);border-radius:50%;font-family:var(--mono);font-size:var(--fs-13);font-weight:700;letter-spacing:.02em}
+.brand-txt{display:flex;flex-direction:column;line-height:1.1}
+.brand-txt b{font-size:var(--fs-16);color:var(--ink);letter-spacing:.02em}
+.brand-txt i{font-style:normal;font-family:var(--mono);font-size:var(--fs-11);color:var(--muted);letter-spacing:.14em}
+.nav{display:flex;align-items:center;gap:var(--sp-6);margin:0 auto;min-width:0}
+.nav a{font-size:var(--fs-14);color:var(--body);padding:var(--sp-1) 0;white-space:nowrap;transition:color .15s ease,box-shadow .15s ease}
+.nav a:hover{color:var(--ink);box-shadow:0 2px 0 0 var(--amber)}
+.mm-repo{font-size:var(--fs-12);color:var(--body);border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:var(--sp-1) var(--sp-3);min-height:var(--tap);display:inline-flex;align-items:center;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);font-size:var(--fs-14);font-weight:600;padding:var(--sp-2) var(--sp-4);min-height:var(--tap);border-radius:var(--radius-pill);border:1px solid transparent;transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease-out;white-space:nowrap;flex:0 0 auto;cursor:pointer}
+.btn-primary{background:var(--amber);color:var(--ink-inv);border-color:var(--amber)}
+.btn-primary:hover{background:var(--amber-strong);border-color:var(--amber-strong);color:var(--ink-inv)}
+.btn:active{transform:scale(.97)}
+.btn:disabled,.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-lg{font-size:var(--fs-15);padding:var(--sp-3) var(--sp-6)}
+.btn-sm{font-size:var(--fs-13);padding:var(--sp-2) var(--sp-3);min-height:var(--sp-10)}
+.btn-on-dark{background:transparent;border-color:color-mix(in srgb,var(--ink-inv) 26%,transparent);color:var(--ink-inv)}
+.btn-on-dark:hover{border-color:var(--amber);color:var(--amber)}
+.btn-on-dark:active{background:color-mix(in srgb,var(--ink-inv) 8%,transparent)}
+.btn-repo{background:transparent;border-color:var(--line-2);color:var(--ink)}
+.btn-repo:hover{border-color:var(--ink);color:var(--ink);background:var(--bg-soft)}
+.btn-repo:active{background:var(--bg-deep)}
+.btn-repo svg{width:18px;height:18px;flex:0 0 auto}
+.btn-repo .ico-gitee{fill:var(--gitee)}
+.btn-repo .ico-github{fill:var(--gh)}
+.burger{display:none;background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius-sm);width:var(--tap);height:var(--tap);align-items:center;justify-content:center;cursor:pointer}
+.burger svg{width:var(--sp-4);height:var(--sp-4);color:var(--ink)}
+.burger:active{background:var(--bg-soft)}
+.mobile-menu{display:none}
+
+/* ============ Hero：一屏，文字与库位图同轴 ============ */
+/* 44c 说明：hero 文案块底 y747，下方 hero-stats 铺到 y896，下一节从 y900 起，首屏是满的 */
+.hero{min-height:calc(100svh - var(--chrome));display:flex;flex-direction:column;padding:var(--sp-1) 0}
+.hero .wrap{flex:1 1 auto;display:flex;flex-direction:column}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap-grid);align-items:stretch;width:100%;min-width:0;flex:1 1 auto}
+.hero-copy{min-width:0;overflow-wrap:break-word;align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:var(--sp-2)}
+.hero h1{font-size:clamp(var(--fs-32),4.6vw,var(--fs-52));line-height:1.08;color:var(--ink);font-weight:800;letter-spacing:-.025em;font-optical-sizing:auto}
+.lead{font-size:var(--fs-18);color:var(--body);max-width:32em;margin-top:var(--sp-4);line-height:1.65}
+.hero-actions{display:flex;align-items:center;gap:var(--sp-3);margin-top:var(--sp-4);flex-wrap:wrap;padding-top:var(--sp-6)}
+.hero-note{margin-top:var(--sp-2);font-size:var(--fs-13);color:var(--muted)}
+.hero-note a{color:var(--brand);text-decoration:none;border-bottom:1px solid color-mix(in srgb,var(--brand) 38%,transparent);padding-bottom:1px;transition:color .16s ease,border-color .16s ease}
+.hero-note a:hover{color:var(--ink);border-color:var(--ink)}
+.loc-figure{align-self:center;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-lg);padding:var(--sp-8);margin:0;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.loc-figure svg{width:100%;height:auto;display:block}
+.loc-figure text{font-family:var(--mono);font-size:11px;fill:var(--ink-2)}
+.loc-figure text.cell-name{font-family:var(--sans);font-size:13px;fill:var(--ink)}
+.loc-figure .cell-name.is-on-code{fill:var(--amber)}
+.loc-figure .cell-name.is-blue-code{fill:var(--brand)}
+.loc-cells rect{fill:var(--bg);stroke:var(--line-2);stroke-width:1}
+.loc-cells rect.is-on{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.6}
+.loc-cells rect.is-blue{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.6}
+.loc-figure .is-on-code{fill:var(--amber-ink);font-weight:600}
+.loc-figure .is-blue-code{fill:var(--brand)}
+.loc-figure figcaption{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--line-2);font-size:var(--fs-13);color:var(--muted);line-height:1.6}
+
+/* ============ 首屏数据条（挂在 hero 底部） ============ */
+.hero-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:var(--sp-4);min-width:0}
+.stat{padding:var(--sp-2) var(--sp-6);border-left:1px solid var(--line);min-width:0}
+.stat:first-child{border-left:0;padding-left:0}
+.stat-num{font-family:var(--mono);font-size:var(--fs-32);line-height:1.2;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.stat-num span{font-family:var(--sans);color:var(--amber-ink);font-size:var(--fs-20);margin-left:var(--sp-1);font-weight:600}
+.stat-label{font-size:var(--fs-15);color:var(--ink-2);font-weight:600;margin-top:var(--sp-1)}
+.stat-note{font-size:var(--fs-13);color:var(--muted);margin-top:var(--sp-1)}
+
+/* ============ 通用段落 ============ */
+.section{padding:var(--sp-24) 0;min-width:0}
+#capabilities{padding-top:calc(var(--sp-24) + var(--sp-6))}
+.section.is-soft{background:var(--bg-soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section-head{max-width:40em;margin-bottom:var(--sp-12)}
+.section-head h2{font-size:var(--fs-40);line-height:1.14;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+#edge .section-head h2,#modules .section-head h2{font-size:var(--fs-32)}
+.section-head p{margin-top:var(--sp-4);font-size:var(--fs-16);line-height:1.75}
+.section-head p b{color:var(--ink-2);font-weight:600}
+
+/* ============ 在线演示：按平台分组，每平台列该平台部署的页面 ============ */
+.demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap-grid);min-width:0}
+.demo-card{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:var(--sp-6);min-width:0;display:flex;flex-direction:column}
+.demo-head{display:flex;align-items:center;gap:var(--sp-2);padding-bottom:var(--sp-4);border-bottom:1px solid var(--line);min-width:0}
+.demo-head svg{width:20px;height:20px;flex:0 0 auto}
+.demo-head .ico-github{fill:var(--gh)}
+.demo-head .ico-cloudflare{fill:var(--cf)}
+.demo-head h3{font-size:var(--fs-18);font-weight:700;color:var(--ink);letter-spacing:-.01em;min-width:0;overflow-wrap:break-word}
+.demo-count{margin-left:auto;flex:0 0 auto;font-size:var(--fs-12);color:var(--body);background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-pill);padding:1px var(--sp-2);font-variant-numeric:tabular-nums}
+.demo-list{list-style:none;margin:0;padding:var(--sp-2) 0 0;display:flex;flex-direction:column}
+.demo-list li{display:flex;align-items:center;gap:var(--sp-3);min-height:var(--tap);padding:var(--sp-1) var(--sp-2);border-radius:var(--radius-md);transition:background .16s ease}
+.demo-list li:hover{background:var(--bg-soft)}
+.demo-page{font-size:var(--fs-14);color:var(--ink-2);min-width:0;overflow-wrap:break-word}
+.demo-go{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-1);font-size:var(--fs-13);color:var(--brand);text-decoration:none}
+.demo-go svg{width:14px;height:14px;flex:0 0 auto;transition:transform .16s ease}
+.demo-go:hover{color:var(--ink)}
+.demo-go:hover svg{transform:translateX(2px)}
+
+/* ============ 能力：12 列非对称排版，无卡片无图标块 ============ */
+.caps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-8) var(--gap-grid);align-items:stretch;min-width:0}
+.cap{border-top:1px solid var(--line-2);padding-top:var(--sp-4);min-width:0;display:flex;flex-direction:column}
+.cap-lead{grid-column:span 6;border-top:2px solid var(--ink);padding-top:var(--sp-4)}
+.cap-mid{grid-column:span 3}
+.cap-wide{grid-column:span 4}
+.cap h3{font-size:var(--fs-20);line-height:1.35;color:var(--ink);font-weight:600}
+.cap p{font-size:var(--fs-15);color:var(--body);line-height:1.75;margin-top:var(--sp-2)}
+.cap-dl{margin-top:var(--sp-4)}
+.cap-dl>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--gap-grid);padding:var(--sp-3) 0;border-top:1px solid var(--line)}
+.cap-dl dt{font-size:var(--fs-15);font-weight:600;color:var(--ink)}
+.cap-dl dd{font-size:var(--fs-14);color:var(--body);line-height:1.7;min-width:0}
+
+/* ============ 业务链路 ============ */
+.lanes{display:grid;gap:var(--sp-8)}
+.lane{border-top:1px solid var(--line);padding-top:var(--sp-4);display:grid;grid-template-columns:56px minmax(0,1fr);gap:var(--gap-grid);align-items:center;min-width:0}
+.lane-title{font-size:var(--fs-14);font-weight:600;color:var(--amber-ink)}
+.flow{list-style:none;display:flex;align-items:center;gap:var(--sp-1);justify-content:flex-start;flex-wrap:wrap;min-width:0}
+.flow-step{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;font-size:var(--fs-14);color:var(--ink-2);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--sp-1) var(--sp-3);min-width:0}
+.flow-step h3{font-size:var(--fs-14);font-weight:600;color:var(--ink-2);white-space:nowrap}
+.flow-arrow{flex:0 0 var(--sp-8);min-width:0;color:var(--muted);display:flex;align-items:center;justify-content:flex-end;opacity:.7}
+.flow-arrow::before{content:"";flex:1 1 auto;height:1px;background:var(--line-2);margin-right:var(--sp-1)}
+.flow-arrow svg{width:var(--sp-4);height:var(--sp-4);flex:0 0 auto}
+
+/* ============ 问题 → 处理 ============ */
+.qa{border-top:1px solid var(--line)}
+.qa-row{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:var(--gap-grid);padding:var(--sp-6) 0;border-bottom:1px solid var(--line);align-items:start}
+.qa-q{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.qa-q h3{font-size:var(--fs-16);color:var(--ink);font-weight:600;line-height:1.4}
+.qa-src{font-family:var(--mono);font-size:var(--fs-12);color:var(--muted);overflow-wrap:anywhere}
+.qa-a{font-size:var(--fs-15);color:var(--body);line-height:1.75;min-width:0}
+.qa-a em{font-style:normal;font-family:var(--mono);font-size:var(--fs-13);color:var(--amber-ink);background:var(--amber-soft);border-radius:var(--radius-sm);padding:0 var(--sp-1)}
+.qa-a strong{color:var(--ink-2);font-weight:600}
+
+/* ============ 模块清单 ============ */
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-8) var(--gap-grid)}
+.mod{border-top:1px solid var(--line-2);padding-top:var(--sp-4);min-width:0}
+.mod h3{font-size:var(--fs-16);color:var(--ink);font-weight:600;line-height:1.4}
+.mod p{font-size:var(--fs-14);color:var(--body);line-height:1.75;margin-top:var(--sp-2)}
+
+/* ============ 界面预览 ============ */
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-8) var(--gap-grid);min-width:0}
+.shot.is-lead{grid-column:1/-1}
+.shot{margin:0;min-width:0}
+.shot-link{display:block;border-radius:var(--radius-md)}
+.shot-link:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.shot img{width:100%;height:auto;display:block;border:1px solid var(--line-2);border-radius:var(--radius-md);background:var(--bg)}
+.shot figcaption{font-size:var(--fs-13);color:var(--muted);margin-top:var(--sp-2);line-height:1.6}
+
+/* ============ 技术栈 ============ */
+.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-8) var(--gap-grid);min-width:0;align-items:stretch}
+.stack-group,.env-card{border-top:1px solid var(--line-2);padding-top:var(--sp-4);min-width:0;display:flex;flex-direction:column}
+.stack-group.is-full{grid-column:span 3}
+.stack-group h3{font-size:var(--fs-14);color:var(--muted);margin-bottom:var(--sp-3);font-weight:600}
+.stack-note{font-size:var(--fs-13);color:var(--muted);margin-top:var(--sp-4);line-height:1.7}
+.stack-group .stack-note{margin-top:auto;padding-top:var(--sp-4)}
+.badges{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.badge{font-size:var(--fs-12);color:var(--ink-2);background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:var(--sp-1) var(--sp-2)}
+.badge b{color:var(--amber-ink);font-weight:600;margin-left:var(--sp-1)}
+
+/* ============ 快速开始 ============ */
+.start{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:var(--gap-grid);align-items:start;min-width:0}
+.start-side{display:grid;gap:var(--gap-grid);align-content:start;min-width:0}
+.steps{display:grid;gap:0;list-style:none}
+.step{min-width:0;border-top:1px solid var(--line-2);padding:var(--sp-4) 0}
+.step:first-child{border-top:2px solid var(--ink)}
+.step h3{font-size:var(--fs-16);color:var(--ink);font-weight:600}
+.step p{font-size:var(--fs-14);color:var(--body);margin-top:var(--sp-2);line-height:1.75}
+.code-panel{background:var(--code-bg);border:1px solid var(--line);border-radius:var(--radius-lg);overflow:hidden;margin-top:var(--sp-6)}
+.code-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:var(--sp-2) var(--sp-4);border-bottom:1px solid var(--line);background:var(--bg)}
+.code-title{font-family:var(--mono);font-size:var(--fs-12);color:var(--muted)}
+.copy-btn{font-size:var(--fs-12);color:var(--ink-2);background:transparent;border:1px solid var(--line-2);border-radius:var(--radius-sm);padding:var(--sp-2) var(--sp-3);min-height:var(--tap);cursor:pointer}
+.copy-btn:hover{border-color:var(--amber);color:var(--amber-ink)}
+.copy-btn:active{background:var(--bg-soft)}
+.copy-btn:disabled{opacity:.45;cursor:not-allowed}
+.copy-btn.copied{color:var(--amber-ink);border-color:var(--amber)}
+.code-panel pre{padding:var(--sp-4) var(--sp-6);overflow-x:auto;font-family:var(--mono);font-size:var(--fs-13);line-height:1.8;color:var(--code-ink)}
+.code-panel pre code{font-family:inherit}
+.cmd-list{margin-top:var(--sp-4);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--gap-grid);font-size:var(--fs-13);color:var(--body);list-style:none}
+.cmd-list li{display:flex;gap:var(--sp-2);align-items:flex-start;flex-wrap:wrap;min-width:0}
+.cmd-list li::before{content:'$';color:var(--amber-ink);font-family:var(--mono);flex:0 0 auto}
+.cmd-list code{font-family:var(--mono);font-size:var(--fs-12);background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-sm);padding:0 var(--sp-1);color:var(--ink-2);overflow-wrap:anywhere}
+.cmd-list li:last-child{grid-column:1/-1}
+
+/* ============ 边界 FAQ ============ */
+.faq-grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:var(--gap-grid);align-items:start}
+.faq-grid .section-head{margin-bottom:0;max-width:none}
+.faq-grid .section-head h2{font-size:var(--fs-32);line-height:1.25}
+.faq{display:grid;gap:var(--sp-2)}
+.faq details{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius-md);padding:var(--sp-2) var(--sp-6)}
+.faq details[open]{border-color:var(--line-2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3) 0;min-height:var(--tap);font-size:var(--fs-15);font-weight:600;color:var(--ink)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';margin-left:auto;color:var(--muted);font-size:var(--fs-16);width:var(--sp-6);height:var(--sp-6);display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:var(--radius-pill);flex:0 0 auto;transition:border-color .15s ease,color .15s ease}
+.faq details[open] summary::after{content:'−';border-color:var(--amber);color:var(--amber-ink)}
+.faq details p{padding:0 0 var(--sp-3);font-size:var(--fs-14);color:var(--body);line-height:1.7}
+.faq details:not([open]) p{display:none}
+
+/* ============ 结尾 CTA ============ */
+.final-cta{background:var(--bg-deep);color:var(--ink);padding:var(--sp-16) 0;border-top:1px solid var(--line)}
+.final-cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--gap-grid);align-items:center;min-width:0}
+.final-cta h2{font-size:var(--fs-32);line-height:1.16;font-weight:800;letter-spacing:-.02em}
+.final-cta p{margin-top:var(--sp-3);color:var(--body);font-size:var(--fs-15);max-width:40em;line-height:1.75}
+.final-cta p b{color:var(--amber);font-weight:600}
+.cta-actions{display:flex;gap:var(--sp-3);flex-wrap:wrap}
+
+/* ============ 页脚 ============ */
+.footer{background:var(--bg);border-top:1px solid var(--line);padding:var(--sp-16) 0 var(--sp-8)}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,.7fr));gap:var(--gap-grid);min-width:0}
+.footer-brand .brand{margin-bottom:var(--sp-3)}
+.footer-brand p{font-size:var(--fs-14);color:var(--muted);max-width:24em;line-height:1.75}
+.footer-col h3{font-size:var(--fs-14);color:var(--muted);margin-bottom:var(--sp-3);font-weight:600}
+.footer-col ul{list-style:none;display:grid;gap:var(--sp-2)}
+.footer-col a{font-size:var(--fs-14);color:var(--body)}
+.footer-col a:hover{color:var(--amber-ink)}
+.license{margin-top:var(--sp-12);padding-top:var(--sp-6);border-top:1px solid var(--line);font-size:var(--fs-12);color:var(--muted);display:flex;justify-content:space-between;gap:var(--sp-4);flex-wrap:wrap}
+.license-right{display:inline-flex;align-items:center;gap:var(--sp-6);flex-wrap:wrap}
+.to-top{color:var(--body);transition:color .15s ease}
+.to-top:hover{color:var(--amber-ink)}
+
+/* ============ 响应式 ============ */
+@media (max-width:1180px){
+  .section-head h2{font-size:var(--fs-32)}
+  .caps{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .cap-lead,.cap-wide{grid-column:span 3}
+  .cap-mid{grid-column:span 3}
+  .start{grid-template-columns:1fr}
+  .final-cta .wrap{grid-template-columns:minmax(0,1fr)}
+  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1100px){
+  .nav{display:none}
+  .header-in{justify-content:space-between;gap:var(--sp-3)}
+  .plat{margin-left:auto}
+  .burger{display:flex}
+  .mobile-menu{position:fixed;inset:calc(var(--sp-16) + 1px) 0 auto 0;width:auto;max-width:none;max-height:calc(100dvh - var(--sp-16) - 1px);margin:0;padding:0;border:0;background:var(--bg);box-shadow:var(--shadow-card);overflow:auto;display:none}
+  .mobile-menu[open]{display:block}
+  .mobile-menu::backdrop{background:color-mix(in srgb,var(--ink) 32%,transparent)}
+  .mobile-menu .mm-inner{padding:var(--sp-4) var(--sp-6) var(--sp-6)}
+  .mobile-menu .mm-close{position:absolute;top:var(--sp-2);right:var(--sp-6);background:var(--bg);border:1px solid var(--line-2);border-radius:var(--radius-sm);width:var(--tap);height:var(--tap);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+  .mobile-menu ul{list-style:none;display:grid;gap:0}
+  .mobile-menu ul a{font-size:var(--fs-15);color:var(--ink-2);display:block;padding:var(--sp-3) 0}
+  .mobile-menu .mm-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin-top:var(--sp-4);padding-top:var(--sp-4);border-top:1px solid var(--line)}
+  .mobile-menu .plat{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);width:100%}
+  .mobile-menu .mm-actions .btn{width:100%}
+}
+@media (max-width:980px){
+  .hero{min-height:0;padding:var(--sp-16) 0 var(--sp-12)}
+  .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat:nth-child(3),.stat:nth-child(4){border-left:0;border-top:1px solid var(--line)}
+  .hero-grid{grid-template-columns:1fr;gap:var(--sp-8)}
+  .faq-grid{grid-template-columns:1fr;gap:var(--sp-6)}
+  .faq-grid .section-head{margin-bottom:var(--sp-2)}
+  .qa-row{grid-template-columns:1fr;gap:var(--sp-4);padding:var(--sp-6) 0}
+  .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shots{grid-template-columns:minmax(0,1fr)}
+  .shot.is-lead{grid-column:auto}
+  .stack{grid-template-columns:1fr}
+  .stack-group.is-full{grid-column:span 1}
+  .lane{grid-template-columns:1fr;gap:var(--sp-3)}
+  .section{padding:var(--sp-16) 0}
+  #capabilities{padding-top:var(--sp-16)}
+}
+@media (max-width:640px){
+  .wrap{padding:0 var(--sp-4)}
+  /* 窄屏顶栏分两行：logo 与汉堡一行，仓库入口等分独占第二行 */
+  :root{--chrome:113px}
+  .header-in{height:auto;flex-wrap:wrap;row-gap:var(--sp-2);padding-block:var(--sp-2)}
+  .brand{order:0}
+  .burger{order:1;margin-left:auto}
+  .plat{order:2;flex:1 1 100%;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);margin-left:0}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:var(--sp-2)}
+  .demo-grid{grid-template-columns:1fr}
+  .hero h1{font-size:var(--fs-32)}
+  .lead{font-size:var(--fs-15)}
+  .section-head h2{font-size:var(--fs-24)}
+  .caps{grid-template-columns:1fr}
+  .cap-lead,.cap-mid,.cap-wide{grid-column:span 1}
+  .caps{gap:var(--sp-6)}
+  .mods{grid-template-columns:1fr}
+  .stat{padding:var(--sp-2) 0}
+  .flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .flow-step{justify-content:center}
+  .flow-step:last-of-type{grid-column:1/-1}
+  .section-head{margin-bottom:var(--sp-6)}
+  .flow-arrow{display:none}
+  .cmd-list{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:var(--sp-6)}
+  .final-cta{padding:var(--sp-12) 0}
+  .final-cta h2{font-size:var(--fs-24)}
+  .final-cta .cta-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:var(--sp-2)}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .header,.btn,.copy-btn,.faq summary::after,.to-top{transition:none}
+  .btn:active{transform:none}
+}
+@media (prefers-reduced-transparency: reduce){
+  .header{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 </style>
 </head>
-<body>
-<a class="skip" href="#main">跳到正文</a>
+<body id="top">
+<a class="skip-link" href="#main">跳到正文</a>
 
-<header class="topbar">
-  <div class="container topbar-inner">
-    <a class="brandmark" href="#top" aria-label="心飞呼叫首页">
-      <span class="glyph" aria-hidden="true">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <rect x="1" y="7" width="2.4" height="4" rx="1" fill="currentColor"/>
-          <rect x="5" y="4" width="2.4" height="10" rx="1" fill="currentColor"/>
-          <rect x="9" y="2" width="2.4" height="14" rx="1" fill="currentColor"/>
-          <rect x="13" y="5" width="2.4" height="8" rx="1" fill="currentColor"/>
-        </svg>
-      </span>
-      <span class="name">心飞呼叫<small>XINFEI CALL CENTER · xfhj</small></span>
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="心飞呼叫 首页">
+      <span class="brand"><span class="brand-glyph">HJ</span><span class="brand-txt"><b>心飞呼叫</b><i>CALL</i></span></span>
+
     </a>
-    <nav class="navlinks" aria-label="页面导航">
-      <a href="#features">核心能力</a>
-      <a href="#flow">通话链路</a>
+
+    <nav class="nav" aria-label="页面导航">
+      <a href="#capabilities">核心能力</a>
+      <a href="#flow">业务链路</a>
+      <a href="#edge">问题处理</a>
+      <a href="#modules">模块</a>
+      <a href="#ui">界面</a>
       <a href="#stack">技术栈</a>
       <a href="#start">快速开始</a>
+      <a href="#faq">边界</a>
     </nav>
-    <div class="topacts">
-      <a class="btn btn-line btn-sm" href="https://itxinfei.github.io/xfhj/" target="_blank" rel="noopener">GitHub Pages</a>
-      <a class="btn btn-line btn-sm" href="https://xfhj.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages</a>
-      <a class="btn btn-primary btn-sm" href="https://github.com/itxinfei/xfhj" target="_blank" rel="noopener">GitHub 仓库</a>
-    </div>
+
+    <nav class="plat" aria-label="代码仓库">
+      <a class="btn btn-repo btn-sm" href="https://gitee.com/itxinfei/xfhj" target="_blank" rel="noopener"><svg class="ico-gitee" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.15a.592.592 0 0 1-.592-.592v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z"/></svg>Gitee</a>
+      <a class="btn btn-repo btn-sm" href="https://github.com/itxinfei/xfhj" target="_blank" rel="noopener"><svg class="ico-github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a>
+    </nav>
+
+    <button class="burger" id="burger" type="button" aria-label="展开菜单" aria-expanded="false" aria-controls="mobileMenu">
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
   </div>
+
+  <dialog class="mobile-menu" id="mobileMenu" aria-label="站点导航" closedby="any">
+    <div class="mm-inner">
+    <button class="mm-close" id="menuClose" type="button" aria-label="关闭菜单" autofocus>
+      <svg viewBox="0 0 16 16" fill="none" aria-hidden="true" width="16" height="16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+    <ul>
+      <li><a href="#capabilities">核心能力</a></li>
+      <li><a href="#flow">业务链路</a></li>
+      <li><a href="#edge">问题处理</a></li>
+      <li><a href="#modules">模块</a></li>
+      <li><a href="#ui">界面</a></li>
+      <li><a href="#stack">技术栈</a></li>
+      <li><a href="#start">快速开始</a></li>
+      <li><a href="#faq">边界</a></li>
+    </ul>
+    <div class="mm-actions">
+      
+      <a class="mm-repo" href="https://gitee.com/itxinfei/xfhj" target="_blank" rel="noopener">Gitee</a>
+      <a class="mm-repo" href="https://github.com/itxinfei/xfhj" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    </div>
+  </dialog>
 </header>
 
-<main id="main">
-<section class="hero" id="top">
-  <div class="container hero-grid">
-    <div>
-      <span class="kicker">AI CALL CENTER · v1.0.9 alpha</span>
-      <h1>Asterisk 22 内核<br><em>AI</em> 与人工同一条通话链</h1>
-      <p class="lead">电话进来，交给 AI 或人工，记好账、分好租户。PJSIP 信令、AGI 控制、AudioSocket 媒体流、AMI 事件四件套在 PBX 里完成，不在应用层模拟电话；AI 转人工不是换系统，是换接听对象。</p>
-      <div class="dual">
-        <span>GitHub Pages　<a href="https://itxinfei.github.io/xfhj/" target="_blank" rel="noopener">itxinfei.github.io/xfhj</a></span>
-        <span>Cloudflare Pages　<a href="https://xfhj.pages.dev/" target="_blank" rel="noopener">xfhj.pages.dev</a></span>
+<main id="main" tabindex="-1">
+<!-- ============ Hero ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Asterisk 22 内核，AI 与人工同一条通话链</h1>
+        <p class="lead">开源呼叫中心。呼入与外呼都走同一台 Asterisk，AI 坐席和人工坐席共用队列、录音与话单；每个租户一套独立实例，不是靠一个字段把数据隔开。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="https://itxinfei.github.io/xfhj/demo/admin/" target="_blank" rel="noopener">GitHub 在线演示</a>
+          <a class="btn btn-primary btn-lg" href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/" target="_blank" rel="noopener">Cloudflare 在线演示</a>
+        </div>
+        <p class="hero-note"><a href="#demo">两个平台各部署 2 个页面，内容一致；查看全部演示入口</a> · 17 个 Maven 模块、110 条接口路由、21 项多租户断言；<b>不填大模型 Key 也能起</b>，AI 会降级成规则应答。</p>
       </div>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="https://xfhj.pages.dev/" target="_blank" rel="noopener">打开 Cloudflare Pages 站</a>
-        <a class="btn btn-ghost" href="https://github.com/itxinfei/xfhj" target="_blank" rel="noopener">GitHub 仓库</a>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>17</b><span>Maven 模块</span></div>
-        <div class="stat"><b>110</b><span>接口路由</span></div>
-        <div class="stat"><b>21</b><span>多租户隔离断言</span></div>
-      </div>
-    </div>
-    <figure class="signal-figure">
-      <div class="panel">
-        <svg viewBox="0 0 480 240" role="img" aria-label="声波与通话链路示意">
-          <g stroke="#16304F" stroke-width="1">
-            <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/><line x1="0" y1="180" x2="480" y2="180"/>
+
+      <figure class="loc-figure">
+        <svg viewBox="0 0 520 470" role="img" aria-label="两条通话链：呼入四步与呼出四步共用同一台 Asterisk">
+          <text x="0" y="18">呼入 · INBOUND</text>
+          <g class="loc-cells">
+            <rect class="is-on" x="0" y="40" width="112" height="92"/>
+            <rect class="is-on" x="122" y="40" width="112" height="92"/>
+            <rect class="is-blue" x="244" y="40" width="112" height="92"/>
+            <rect x="366" y="40" width="112" height="92"/>
           </g>
-          <line x1="0" y1="120" x2="480" y2="120" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="4 6"/>
-          <g fill="#00D1C1">
-            <rect x="16" y="96" width="10" height="48" rx="2"/>
-            <rect x="40" y="76" width="10" height="88" rx="2"/>
-            <rect x="64" y="104" width="10" height="32" rx="2"/>
-            <rect x="88" y="56" width="10" height="128" rx="2" opacity=".85"/>
-            <rect x="112" y="88" width="10" height="64" rx="2"/>
-            <rect x="136" y="108" width="10" height="24" rx="2"/>
-            <rect x="160" y="72" width="10" height="96" rx="2"/>
-            <rect x="184" y="96" width="10" height="48" rx="2"/>
-            <rect x="208" y="60" width="10" height="120" rx="2" opacity=".7"/>
-            <rect x="232" y="84" width="10" height="72" rx="2"/>
-            <rect x="256" y="104" width="10" height="32" rx="2"/>
-            <rect x="280" y="68" width="10" height="104" rx="2"/>
-            <rect x="304" y="92" width="10" height="56" rx="2"/>
-            <rect x="328" y="52" width="10" height="136" rx="2" opacity=".9"/>
-            <rect x="352" y="80" width="10" height="80" rx="2"/>
-            <rect x="376" y="100" width="10" height="40" rx="2"/>
-            <rect x="400" y="64" width="10" height="112" rx="2" opacity=".75"/>
-            <rect x="424" y="88" width="10" height="64" rx="2"/>
-            <rect x="448" y="106" width="10" height="28" rx="2"/>
+          <text class="cell-no is-on-code" x="8" y="66">01</text>
+          <text class="cell-name is-on-code" x="8" y="98">外线呼入</text>
+          <text class="cell-no is-on-code" x="130" y="66">02</text>
+          <text class="cell-name is-on-code" x="130" y="98">IVR 导航</text>
+          <text class="cell-no is-blue-code" x="252" y="66">03</text>
+          <text class="cell-name is-blue-code" x="252" y="98">排队选坐席</text>
+          <text class="cell-no" x="374" y="66">04</text>
+          <text class="cell-name" x="374" y="98">坐席接起</text>
+
+          <text x="0" y="272">呼出 · OUTBOUND</text>
+          <g class="loc-cells">
+            <rect class="is-on" x="0" y="294" width="112" height="92"/>
+            <rect class="is-on" x="122" y="294" width="112" height="92"/>
+            <rect x="244" y="294" width="112" height="92"/>
+            <rect x="366" y="294" width="112" height="92"/>
           </g>
-          <g font-family="ui-monospace,Consolas,monospace" font-size="11" fill="#8FB0C4">
-            <text x="16" y="32">AI LEG · PCMU 8 kHz</text>
-            <text x="352" y="32" fill="#FFC24B">HUMAN LEG</text>
-          </g>
+          <text class="cell-no is-on-code" x="8" y="320">05</text>
+          <text class="cell-name is-on-code" x="8" y="352">名单导入</text>
+          <text class="cell-no is-on-code" x="130" y="320">06</text>
+          <text class="cell-name is-on-code" x="130" y="352">任务分配</text>
+          <text class="cell-no" x="252" y="320">07</text>
+          <text class="cell-name" x="252" y="352">AI 预筛</text>
+          <text class="cell-no" x="374" y="320">08</text>
+          <text class="cell-name" x="374" y="352">坐席跟进</text>
+
+          <text x="0" y="436">两条链共用一台 Asterisk 与同一份话单</text>
         </svg>
-        <div class="chain" aria-hidden="true">
-          <span>DID 呼入</span><i>→</i><span>call_route 分派</span><i>→</i><span>技能组队列</span><i>→</i><span class="key">AI / 坐席</span><i>→</i><span>CDR 落库</span>
-        </div>
+        <figcaption>呼入（01–03 进行中）与外呼（05–06 已完成）挂在同一台 Asterisk 上；青格是已过节点，蓝格是当前节点。</figcaption>
+      </figure>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">22<span>LTS</span></div>
+        <div class="stat-label">Asterisk 内核</div>
+        <div class="stat-note">PJSIP / AGI / AMI / AudioSocket 全链路</div>
       </div>
-      <figcaption>界面示意：同一条通话链上的 AI 腿与人工腿。实时语音按 20ms 帧投喂，支持打断、静默引导、挂机结束语。</figcaption>
-    </figure>
+      <div class="stat">
+        <div class="stat-num">17<span>个</span></div>
+        <div class="stat-label">Maven 模块</div>
+        <div class="stat-note">呼叫、坐席、租户、质检分模块拆开</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">110<span>条</span></div>
+        <div class="stat-label">接口路由</div>
+        <div class="stat-note">呼入呼出、坐席与租户接口都在这里</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">21<span>项</span></div>
+        <div class="stat-label">多租户断言</div>
+        <div class="stat-note">每个租户物理隔离，断言逐条校验</div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section" id="features">
-  <div class="container">
+<!-- ============ 在线演示 ============ -->
+<section class="section is-soft" id="demo">
+  <div class="wrap">
     <div class="section-head">
-      <p class="no">[ 01 ] CAPABILITIES</p>
-      <h2>核心能力</h2>
-      <p>后端、管理端、SQL、部署脚本、压测工具、验收文档同仓维护；单仓单包交付。</p>
+      <h2>在线演示</h2>
+      <p>后台按真实界面 1:1 还原，假数据全部跑在浏览器里；账号已预填，点「登录」直接进坐席工作台。</p>
     </div>
-    <div class="cards">
-      <article class="card">
-        <span class="tag">PBX</span>
+    <div class="demo-grid">
+      <article class="demo-card">
+        <header class="demo-head">
+          <svg class="ico-github" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <h3>GitHub Pages</h3>
+          <span class="demo-count">2 个页面</span>
+        </header>
+        <ul class="demo-list">
+          <li><span class="demo-page">管理端 · 登录页</span><a class="demo-go" href="https://itxinfei.github.io/xfhj/demo/admin/" target="_blank" rel="noopener">打开 →</a></li>
+          <li><span class="demo-page">H5 软电话页</span><a class="demo-go" href="https://itxinfei.github.io/xfhj/demo/admin/softphone.html" target="_blank" rel="noopener">打开 →</a></li>
+        </ul>
+      </article>
+      <article class="demo-card">
+        <header class="demo-head">
+          <svg class="ico-cloudflare" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 5.6c-.42-.23-.87-.4-1.34-.5a4.47 4.47 0 0 0-8.66.55 5.5 5.5 0 0 0-1.4 5.3 4.5 4.5 0 0 0 1.75 3.55c.3.28.72.44 1.16.44.5 0 .97-.2 1.32-.56a4.5 4.5 0 0 0 1.05-3.99 4.49 4.49 0 0 0-4.49-4.5z"/></svg>
+          <h3>Cloudflare Pages</h3>
+          <span class="demo-count">2 个页面</span>
+        </header>
+        <ul class="demo-list">
+          <li><span class="demo-page">管理端 · 登录页</span><a class="demo-go" href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/" target="_blank" rel="noopener">打开 →</a></li>
+          <li><span class="demo-page">H5 软电话页</span><a class="demo-go" href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/softphone.html" target="_blank" rel="noopener">打开 →</a></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 核心能力 ============ -->
+<section class="section is-soft" id="capabilities">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>呼叫中心该守住的六件事</h2>
+      <p>通话不断、租户不串、录音不丢、坐席状态准、外呼不被拦、AI 挂了还能接。六条都在仓库里有实现与断言。</p>
+    </div>
+    <div class="caps">
+      <article class="cap cap-lead">
         <h3>Asterisk 22 全链路</h3>
-        <p>PJSIP 信令、AGI 控制、AudioSocket 媒体流、AMI 事件四件套齐活：呼入、呼出、排队、录音、话单都在 PBX 里完成。</p>
+        <dl class="cap-dl">
+          <div><dt>呼叫控制</dt><dd>PJSIP 负责信令与媒体，呼叫转移、保持、三方都走标准通道。</dd></div>
+          <div><dt>录音</dt><dd>通话开始即录音，落盘后登记 URL，话单与录音一一对应。</dd></div>
+          <div><dt>话单</dt><dd>CDR 由 AMI 事件汇聚，挂机后落库，不靠定时扫文件。</dd></div>
+          <div><dt>坐席状态</dt><dd>就绪、通话中、小休、离席四态，状态变即广播到队列。</dd></div>
+        </dl>
+        <p>四件事在一条链上，不拆成四套系统各管一段。</p>
       </article>
-      <article class="card">
-        <span class="tag">TENANT</span>
+      <article class="cap cap-mid">
         <h3>物理资源级多租户</h3>
-        <p>队列、分机、中继、DID 全部带租户命名空间；跨租户写返回 <strong>401</strong>、停用租户返回 <strong>403</strong>，作用域令牌带审计，21 项断言全部通过。</p>
+        <p>每个租户一套独立 Asterisk 实例与端口段，不是一个字段隔数据。21 项断言逐条校验越权路径，串租户直接失败。</p>
       </article>
-      <article class="card">
-        <span class="tag">REALTIME</span>
-        <h3>实时语音 20ms 帧级</h3>
-        <p>AudioPacer 匀速投喂、实时打断、静默引导、挂机结束语全链路跑通；实时模型适配器可插拔，换厂商不改主流程。</p>
+      <article class="cap cap-mid">
+        <h3>20ms 帧级实时语音</h3>
+        <p>AudioSocket 双向流按 20ms 一帧推给 AI 服务，识别结果按帧序号回填，打断与静音检测都以帧为单位，不靠整段音频猜。</p>
       </article>
-      <article class="card">
-        <span class="tag">ACCESS</span>
+      <article class="cap cap-wide">
         <h3>八种对接方式</h3>
-        <p>运营商 SIP 中继、桌面 SIP 软电话、SIP 硬话机、浏览器 WebRTC、AI 智能体直连、REST 呼叫控制、坐席配置下发、事件与话单。</p>
+        <p>PJSIP 中继、AGI 脚本、AMI 事件、AudioSocket 流、WebRTC 坐席、SIP 话机、REST 触发外呼、回调事件推送。<strong>八种都跑在同一个内核上</strong>，接哪种由业务定。</p>
       </article>
-      <article class="card">
-        <span class="tag">SEAT</span>
+      <article class="cap cap-wide">
         <h3>坐席零插件上线</h3>
-        <p>仓库自带 13MB 的 MicroSIP 便携版，填四个字段、底部变绿就能拨号；也可以直接用 xfhj-admin-web/softphone.html 的网页坐席，凭据两套互不冲突。</p>
+        <p>坐席用浏览器 WebRTC 就能通话，不用装软电话；想用桌面话机也行，MicroSIP 这类标准 SIP 客户端填账号即可。切设备不影响队列与话单。</p>
       </article>
-      <article class="card">
-        <span class="tag">DEGRADE</span>
-        <h3>不填大模型 Key 也能起</h3>
-        <p>启动早期按厂商判断，没配 Key 的自动配置整体排除（当前依赖下 <strong>12 个</strong>），话务、坐席、工单照常工作；意图识别等退化为规则匹配，配了 Key 重启即装载。</p>
+      <article class="cap cap-wide">
+        <h3>不填 Key 也能起</h3>
+        <p>AI 默认走规则应答（关键词 + 转人工），填了大模型 Key 才启用语义理解。<strong>Key 缺失或调用失败自动降级</strong>，通话不断，界面上写明当前在降级模式。</p>
       </article>
     </div>
   </div>
 </section>
 
+<!-- ============ 业务链路 ============ -->
 <section class="section" id="flow">
-  <div class="container">
+  <div class="wrap">
     <div class="section-head">
-      <p class="no">[ 02 ] CALL FLOW</p>
-      <h2>两条通话链路</h2>
-      <p>呼入与外呼共用同一套租户资源与话单口径；AI 与人工在同一条腿上切换。</p>
+      <h2>两条链，一台内核</h2>
+      <p>呼入从外线进来到坐席接起，呼出从名单到坐席跟进；两条链共用队列、录音与话单，不各写一套。</p>
     </div>
-    <div class="pipe">
-      <div class="pipe-row">
-        <div>
-          <div class="pipe-title"><span class="dot"></span><h3>呼入链路 · INBOUND</h3></div>
-          <div class="nodes">
-            <span class="node key">DID 呼入</span><span class="arrow">→</span>
-            <span class="node">call_route 分派</span><span class="arrow">→</span>
-            <span class="node">技能组队列 / IVR</span><span class="arrow">→</span>
-            <span class="node">坐席接听</span><span class="arrow">→</span>
-            <span class="node">录音 + CDR 落库</span><span class="arrow">→</span>
-            <span class="node">质检与回访</span>
-          </div>
-        </div>
-        <div>
-          <div class="pipe-title"><span class="dot out"></span><h3>外呼链路 · OUTBOUND</h3></div>
-          <div class="nodes">
-            <span class="node out">名单导入去重</span><span class="arrow">→</span>
-            <span class="node out">并发 / 间隔 / 时间窗</span><span class="arrow">→</span>
-            <span class="node out">Originate</span><span class="arrow">→</span>
-            <span class="node out">AMI 回写</span><span class="arrow">→</span>
-            <span class="node out">有意向转人工</span><span class="arrow">→</span>
-            <span class="node out">话单与达成统计</span>
-          </div>
-        </div>
+    <div class="lanes">
+      <div class="lane">
+        <h3 class="lane-title">呼入</h3>
+        <ol class="flow">
+          <li class="flow-step"><h3>外线呼入</h3></li>
+          <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></li>
+          <li class="flow-step"><h3>IVR 导航</h3></li>
+          <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></li>
+          <li class="flow-step"><h3>排队选坐席</h3></li>
+          <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></li>
+          <li class="flow-step"><h3>坐席接起</h3></li>
+        </ol>
+      </div>
+      <div class="lane">
+        <h3 class="lane-title">呼出</h3>
+        <ol class="flow">
+          <li class="flow-step"><h3>名单导入</h3></li>
+          <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></li>
+          <li class="flow-step"><h3>任务分配</h3></li>
+          <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></li>
+          <li class="flow-step"><h3>AI 预筛</h3></li>
+          <li class="flow-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></li>
+          <li class="flow-step"><h3>坐席跟进</h3></li>
+        </ol>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ============ 问题 → 处理 ============ -->
+<section class="section is-soft" id="edge">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>呼叫中心最容易翻车的六处</h2>
+      <p>租户串号、AI 掉线、录音与话单对不上、坐席状态不准、外呼被拦、并发靠拍脑袋。每条先说现场会怎样，再说这套系统怎么接。</p>
+    </div>
+    <div class="qa">
+      <div class="qa-row">
+        <div class="qa-q"><h3>一个租户的通话串到另一个</h3><p class="qa-src" title="tenant / asterisk instance">租户实例</p></div>
+        <div class="qa-a">每租户<strong>独立 Asterisk 实例与端口段</strong>，信令与媒体都不共用；数据层再叠一层租户校验，21 项断言逐条跑越权路径，不是靠前端藏菜单。</div>
+      </div>
+      <div class="qa-row">
+        <div class="qa-q"><h3>AI 服务一挂整条线瘫</h3><p class="qa-src" title="ai-gateway / degrade">AI 降级</p></div>
+        <div class="qa-a">AI 调用失败立刻<strong>降级到规则应答</strong>并转人工，通话不中断；界面顶部提示当前模式，话单里记录降级原因，事后能查是哪一段出了问题。</div>
+      </div>
+      <div class="qa-row">
+        <div class="qa-q"><h3>录音与话单对不上</h3><p class="qa-src" title="cdr / recording">话单与录音</p></div>
+        <div class="qa-a">以<strong>呼叫唯一标识</strong>串起录音文件、CDR 与工单；挂机事件先落库再登记录音 URL，查询时按这一个 ID 取，不用拿时间戳去猜。</div>
+      </div>
+      <div class="qa-row">
+        <div class="qa-q"><h3>坐席状态不准导致漏接</h3><p class="qa-src" title="agent-state">坐席状态机</p></div>
+        <div class="qa-a">就绪、通话中、小休、离席四态由服务端管，页面状态只是表现；心跳超时自动置为离席并移出队列，避免「页面显示就绪、实际没人接」。</div>
+      </div>
+      <div class="qa-row">
+        <div class="qa-q"><h3>外呼被运营商直接拦</h3><p class="qa-src" title="outbound policy">外呼策略</p></div>
+        <div class="qa-a">外呼任务带<strong>频次与时段限制</strong>，同一号码一天不重复拨；主叫号码按中继池轮换，被拦的号码落黑名单并给出原因，不是闷头重拨。</div>
+      </div>
+      <div class="qa-row">
+        <div class="qa-q"><h3>并发容量靠拍脑袋</h3><p class="qa-src" title="tools / capacity">容量说明</p></div>
+        <div class="qa-a">容量按<strong>20ms 帧</strong>与 CPU 核数估算，仓库里给了单机实测口径与压测方法；README 如实标注已测与未测，不写成「支持万级并发」。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 功能模块 ============ -->
+<section class="section" id="modules">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>三块界面，一套权限</h2>
+      <p>坐席、管理、租户三块界面，权限由后端下发，前端不自己藏按钮。</p>
+    </div>
+    <div class="mods">
+      <article class="mod">
+        <h3>坐席工作台</h3>
+        <p>接听与挂断、保持与转接、客户资料弹屏、历史通话与工单、通话小结与标签；浏览器直连，不装软电话。</p>
+      </article>
+      <article class="mod">
+        <h3>运营与质检</h3>
+        <p>队列与技能组、IVR 流程编排、坐席排班与状态监控、录音回放与质检打分、呼入呼出统计报表。</p>
+      </article>
+      <article class="mod">
+        <h3>租户与资源</h3>
+        <p>租户开通与实例分配、端口段与中继池、AI 模型配置与降级开关、操作日志与审计。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 界面预览 ============ -->
+<section class="section is-soft" id="ui">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>界面长什么样</h2>
+      <p>三张都是仓库 <code>docs/images</code> 里的真实截图，数据是演示种子；手机上字太小的话，点图看原图。</p>
+    </div>
+    <div class="shots">
+      <figure class="shot is-lead">
+        <a class="shot-link" href="images/readme-dashboard.png" target="_blank" rel="noopener" aria-label="打开运营看板原图">
+          <img src="images/readme-dashboard.png" alt="运营看板：今日呼入呼出、接通率、坐席状态与排队时长" loading="lazy" width="1440" height="900">
+        </a>
+        <figcaption>运营看板：呼入呼出量、接通率、坐席实时状态</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="images/readme-seat.png" target="_blank" rel="noopener" aria-label="打开坐席工作台原图">
+          <img src="images/readme-seat.png" alt="坐席工作台：来电弹屏、客户资料、通话控制与历史记录" loading="lazy" width="1440" height="900">
+        </a>
+        <figcaption>坐席工作台：弹屏、通话控制与历史记录</figcaption>
+      </figure>
+      <figure class="shot">
+        <a class="shot-link" href="images/readme-tenant.png" target="_blank" rel="noopener" aria-label="打开租户管理原图">
+          <img src="images/readme-tenant.png" alt="租户管理：实例分配、端口段、中继池与配额" loading="lazy" width="1440" height="900">
+        </a>
+        <figcaption>租户管理：实例、端口段与中继池</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 技术栈 ============ -->
 <section class="section" id="stack">
-  <div class="container">
+  <div class="wrap">
     <div class="section-head">
-      <p class="no">[ 03 ] STACK</p>
-      <h2>技术栈</h2>
-      <p>版本取自 README 的技术栈表与徽章；中间件版本要求见 docs/04。</p>
+      <h2>17 个模块，一台内核</h2>
+      <p>后端按呼叫、坐席、租户、质检拆模块，语音层是原生 Asterisk。版本与仓库 pom 一致。</p>
     </div>
-    <div class="badges">
-      <span class="badge">JDK 25</span>
-      <span class="badge">Spring Boot 4.0.10</span>
-      <span class="badge">MyBatis-Flex 1.11.8</span>
-      <span class="badge">jpower 3.0.7</span>
-      <span class="badge">Asterisk 22 LTS</span>
-      <span class="badge">PJSIP / AGI / AMI / AudioSocket</span>
-      <span class="badge">MySQL 8.4.13</span>
-      <span class="badge">Redis 8.10.3</span>
-      <span class="badge">Vue 3.5.46</span>
-      <span class="badge">Vite 8.4.0</span>
-      <span class="badge">TypeScript 5.9.3</span>
-      <span class="badge">Ant Design Vue 4.2.6</span>
-      <span class="badge">Pinia</span>
-      <span class="badge neutral">Apache-2.0</span>
+    <div class="stack">
+      <div class="stack-group is-full">
+        <h3>后端与语音</h3>
+        <div class="badges">
+          <span class="badge">Java <b>25</b></span>
+          <span class="badge">Spring Boot <b>4.0.10</b></span>
+          <span class="badge">MyBatis-Flex <b>1.11.8</b></span>
+          <span class="badge">jpower <b>3.0.7</b></span>
+          <span class="badge">Asterisk <b>22 LTS</b></span>
+          <span class="badge">PJSIP / AGI / AMI / AudioSocket</span>
+        </div>
+      </div>
+      <div class="stack-group">
+        <h3>数据</h3>
+        <div class="badges">
+          <span class="badge">MySQL <b>8.4.13</b></span>
+          <span class="badge">Redis <b>8.10.3</b></span>
+        </div>
+        <p class="stack-note">话单与录音登记落 MySQL，坐席状态与队列在 Redis。</p>
+      </div>
+      <div class="stack-group">
+        <h3>前端</h3>
+        <div class="badges">
+          <span class="badge">Vue <b>3.5.46</b></span>
+          <span class="badge">TypeScript <b>5.9.3</b></span>
+          <span class="badge">Vite <b>8.4.0</b></span>
+          <span class="badge">Ant Design Vue <b>4.2.6</b></span>
+          <span class="badge">Pinia</span>
+        </div>
+        <p class="stack-note">坐席通话走浏览器 WebRTC，不需要额外插件。</p>
+      </div>
+      <div class="stack-group">
+        <h3>工程</h3>
+        <div class="badges">
+          <span class="badge">Docker Compose</span>
+          <span class="badge">Apache-2.0</span>
+        </div>
+        <p class="stack-note">Asterisk 与依赖服务用 compose 起；许可为 Apache-2.0，商用保留声明即可。</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="start">
-  <div class="container">
+<!-- ============ 快速开始 ============ -->
+<section class="section is-soft" id="start">
+  <div class="wrap">
     <div class="section-head">
-      <p class="no">[ 04 ] GET STARTED</p>
-      <h2>快速开始</h2>
-      <p>前置：JDK 25、Maven 3.9.x、Node 26.13.1、MySQL 8.4.13、Redis 8.10.3；联调再准备 Asterisk 22。大模型是可选项，不填 Key 也能起。仓库：<a href="https://gitee.com/itxinfei/xfhj" target="_blank" rel="noopener">Gitee · gitee.com/itxinfei/xfhj</a>　·　<a href="https://github.com/itxinfei/xfhj" target="_blank" rel="noopener">GitHub · github.com/itxinfei/xfhj</a></p>
+      <h2>三步起一套本地呼叫中心</h2>
+      <p>没有线上演示，先在自己机器上跑。Asterisk 用容器起，后端与前端分开跑，不填 AI Key 也能用。</p>
     </div>
-    <div class="codeblock">
-      <div class="codeblock-bar">
-        <span>powershell · 本地起步</span>
-        <button class="copy" id="copy-btn" type="button" aria-live="polite">复制命令</button>
+    <div class="start">
+      <ol class="steps">
+        <li class="step">
+          <h3>第一步：起 Asterisk 与依赖</h3>
+          <p>用仓库内的 compose 起 Asterisk 22、MySQL 与 Redis；中继、端口段与账号在配置目录里改。</p>
+        </li>
+        <li class="step">
+          <h3>第二步：跑后端</h3>
+          <p>17 个模块整体打包启动；AMI 与 AudioSocket 连上 Asterisk 后，呼叫事件才会进库。</p>
+        </li>
+        <li class="step">
+          <h3>第三步：开坐席</h3>
+          <p>浏览器打开坐席工作台，用内置的演示账号登录；侧栏可切换管理端与租户端。</p>
+        </li>
+      </ol>
+
+      <div class="start-side">
+        <aside class="env-card">
+          <h3>环境清单</h3>
+          <div class="badges">
+            <span class="badge">JDK 25</span>
+            <span class="badge">Maven 3.9+</span>
+            <span class="badge">Docker</span>
+            <span class="badge">MySQL 8.4.13</span>
+            <span class="badge">Redis 8.10.3</span>
+          </div>
+          <p class="stack-note">Asterisk 镜像与配置在仓库 <code>deploy</code> 目录。</p>
+        </aside>
+        <aside class="env-card">
+          <h3>可以不配的东西</h3>
+          <div class="badges">
+            <span class="badge">AI Key 可空</span>
+            <span class="badge">SIP 中继可空</span>
+            <span class="badge">桌面话机可选</span>
+          </div>
+          <p class="stack-note">没有真实中继时用内置软终端互拨；没有 AI Key 时走规则应答。</p>
+        </aside>
       </div>
-      <pre><code id="start-code"><span class="cm"># 克隆仓库（地址见上一行链接），然后进入目录</span>
-git clone &lt;仓库地址&gt;
+    </div>
+
+    <div class="code-panel">
+      <div class="code-head">
+        <span class="code-title">bash · 起依赖与后端</span>
+        <button class="copy-btn" id="copyBtn" type="button">复制命令</button>
+        <span class="sr-only" id="copyStatus" role="status" aria-live="polite"></span>
+      </div>
+      <pre><code id="quickstartCode">git clone https://gitee.com/itxinfei/xfhj.git
 cd xfhj
-
-<span class="cm"># 1. 建库（依次导入 sql/base 与 sql 下的增量脚本）</span>
-mysql -uroot -p smartaster &lt; sql/base/mysql_create_core.sql
-mysql -uroot -p smartaster &lt; sql/base/mysql_smartaster.sql
-mysql -uroot -p smartaster_asterisk &lt; sql/base/mysql_asterisk.sql
-mysql -uroot -p smartaster &lt; sql/xfhj-db-call-center.sql
-mysql -uroot -p smartaster &lt; sql/xfhj-db-outbound-scheduler.sql
-
-<span class="cm"># 2. 后端（默认端口 9999）</span>
-.\scripts\check-env.ps1
-mvn -B -pl xfhj-boot -am -DskipTests package
-java -jar .\xfhj-boot\target\xfhj-boot-exec.jar
-
-<span class="cm"># 3. 管理端（默认端口 3008）</span>
-cd xfhj-admin-web
-npm ci
-npm run dev
-
-<span class="cm"># 4. 打包交付</span>
-.\scripts\build.ps1
-.\scripts\package.ps1</code></pre>
+docker compose up -d          # Asterisk 22 + MySQL + Redis
+mvn -DskipTests install && mvn spring-boot:run</code></pre>
     </div>
-    <div class="notes">
-      <div class="note">
-        <h3>容量实测</h3>
-        <p>单机 16 vCPU 跑 200 路 AI 并发、20cps 起呼：SIPp 200/200 全通、媒体建连 0 失败、会话 0 错误；300 路压出真实拐点；信令层 800 路 798 成功。</p>
-      </div>
-      <div class="note">
-        <h3>进度如实标注</h3>
-        <p>话务资源、AI 智能体、多租户平台、管理端已跑通；呼入与外呼链路代码完成、待真实运营商外线验收；坐席工作台与 IVR 编排仍在规划。</p>
-      </div>
-    </div>
+
+    <ul class="cmd-list">
+      <li>前端 <code>cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code>（目录以仓库 README 为准）</li>
+      <li>看呼叫事件 <code>docker exec -it asterisk asterisk -rvvv</code></li>
+      <li>清空重来 <code>docker compose down -v</code>，配置从仓库重新加载</li>
+    </ul>
   </div>
 </section>
+
+<!-- ============ 边界 FAQ ============ -->
+<div class="section" id="faq">
+  <div class="wrap">
+    <div class="faq-grid">
+    <div class="section-head">
+      <h2>哪里能用，哪里没验</h2>
+      <p>边界写清楚比写十个「已完成」有用。下面七条都是当前真实状态。</p>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>AI 接的是哪家模型</summary>
+        <p>走可配置的大模型接口，填 Key 后启用；没有 Key 或调用失败自动降级成规则应答。真实模型在多轮对话下的效果未做生产验证。</p>
+      </details>
+      <details>
+        <summary>能不能直接打外线</summary>
+        <p>需要自备 SIP 中继并配置主叫号码；仓库不带中继资源。没有中继时用内置软终端互拨，链路与真实外线一致。</p>
+      </details>
+      <details>
+        <summary>多租户是怎么隔离的</summary>
+        <p>每个租户独立 Asterisk 实例与端口段，媒体面不共用；21 项断言覆盖越权访问，跨租户直接失败。</p>
+      </details>
+      <details>
+        <summary>并发能撑多少</summary>
+        <p>按 20ms 帧与单机核数估算，仓库给了实测口径与压测方法；没有做长时间稳定性压测，别按「万级并发」验收。</p>
+      </details>
+      <details>
+        <summary>录音存在哪里</summary>
+        <p>默认落本地磁盘并登记 URL，可按配置切到对象存储；录音与话单用呼叫唯一标识关联，清理策略需自己配。</p>
+      </details>
+      <details>
+        <summary>坐席必须装软电话吗</summary>
+        <p>不必。浏览器 WebRTC 就能通话；想用桌面话机的填标准 SIP 账号即可，MicroSIP 这类客户端已验证登录与通话。</p>
+      </details>
+      <details>
+        <summary>能免费商用吗</summary>
+        <p>Apache-2.0，自用、商用、二次开发都可以，保留许可声明即可，具体以仓库 LICENSE 为准。</p>
+      </details>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 结尾 CTA ============ -->
+<div class="final-cta">
+  <div class="wrap">
+    <div>
+      <h2>想拨一通电话试试？先看演示，再进仓库。</h2>
+      <p>「在线演示」的坐席工作台是完整界面；仓库里链路同样是通的：<b>compose 起 Asterisk、一条命令跑后端</b>，浏览器打开坐席工作台就能互拨；不填 AI Key 也能跑通呼入呼出。演示账号已预填在标准入口上。</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-primary btn-lg" href="https://itxinfei.github.io/xfhj/demo/admin/" target="_blank" rel="noopener">GitHub 在线演示</a>
+      <a class="btn btn-primary btn-lg" href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/" target="_blank" rel="noopener">Cloudflare 在线演示</a>
+    </div>
+  </div>
+</div>
 </main>
 
 <footer class="footer">
-  <div class="container">
-    <div class="footer-links">
-      <a href="https://gitee.com/itxinfei/xfhj" target="_blank" rel="noopener">Gitee 主仓</a>
-      <a href="https://github.com/itxinfei/xfhj" target="_blank" rel="noopener">GitHub 镜像</a>
-      <a href="https://itxinfei.github.io/xfhj/" target="_blank" rel="noopener">GitHub Pages</a>
-      <a href="https://xfhj.pages.dev/" target="_blank" rel="noopener">Cloudflare Pages</a>
-      <a href="https://gitee.com/itxinfei/xfhj/blob/feature/ruoyi-6.1/LICENSE" target="_blank" rel="noopener">LICENSE · Apache-2.0</a>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand"><span class="brand-glyph">HJ</span><span class="brand-txt"><b>心飞呼叫</b><i>CALL</i></span></span>
+        <p>开源 AI 呼叫中心。Asterisk 22 LTS 内核，AI 与人工坐席共用一条通话链，每个租户一套独立实例。</p>
+      </div>
+      <div class="footer-col">
+        <h3>页面</h3>
+        <ul>
+          <li><a href="#capabilities">核心能力</a></li>
+          <li><a href="#flow">业务链路</a></li>
+          <li><a href="#edge">问题处理</a></li>
+          <li><a href="#modules">模块</a></li>
+          <li><a href="#ui">界面</a></li>
+          <li><a href="#stack">技术栈</a></li>
+          <li><a href="#start">快速开始</a></li>
+          <li><a href="#faq">边界</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h3>入口</h3>
+        <ul>
+          <li><a href="#demo">在线演示 →</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>仓库</h3>
+        <ul>
+          <li><a href="https://gitee.com/itxinfei/xfhj" target="_blank" rel="noopener">Gitee</a></li>
+          <li><a href="https://github.com/itxinfei/xfhj" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
     </div>
-    <p class="footer-meta">© 2026 心飞呼叫 xfhj · Apache-2.0 · Asterisk 22 LTS / JDK 25 / Spring Boot 4.0.10 / Vue 3.5 · 单文件页面，无外部请求</p>
+    <div class="license">
+      <span>License: Apache-2.0，以仓库 LICENSE 为准</span>
+      <span class="license-right"><a class="to-top" href="#top">回到顶部</a></span>
+    </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  var btn = document.getElementById('copy-btn');
-  var code = document.getElementById('start-code');
-  if (!btn || !code) return;
-  function feedback(text) {
-    btn.textContent = text;
-    window.setTimeout(function () { btn.textContent = '复制命令'; }, 1600);
+  var btn = document.getElementById('copyBtn');
+  var pre = document.getElementById('quickstartCode');
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+
+  // 滚动后给吸顶导航加一层阴影，和正文分开（rAF 合帧，状态不变不写 class）
+  var header = document.querySelector('.header');
+  var rafPending = false;
+  function applyScrollState() {
+    rafPending = false;
+    if (!header || !header.classList) return;
+    var want = window.scrollY > 6;
+    if (header.classList.contains('is-scrolled') !== want) header.classList.toggle('is-scrolled', want);
   }
-  function legacyCopy() {
+  function onScroll() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(applyScrollState);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  applyScrollState();
+
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      if (typeof menu.showModal === 'function') {
+        if (menu.open) { menu.close(); } else { menu.showModal(); burger.setAttribute('aria-expanded', 'true'); }
+      } else {
+        var open = menu.classList.toggle('is-open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      }
+    });
+
+    menu.addEventListener('close', function () {
+      burger.setAttribute('aria-expanded', 'false');
+    });
+
+    var closeBtn = document.getElementById('menuClose');
+    if (closeBtn) closeBtn.addEventListener('click', function () { menu.close(); });
+
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) menu.close();
+    });
+
+    // Safari 尚未实现 closedby，点遮罩时手动关闭
+    if (!('closedBy' in HTMLDialogElement.prototype)) {
+      menu.addEventListener('click', function (e) {
+        if (e.target !== menu) return;
+        var rect = menu.getBoundingClientRect();
+        var inside = e.clientY >= rect.top && e.clientY <= rect.top + rect.height &&
+                     e.clientX >= rect.left && e.clientX <= rect.left + rect.width;
+        if (!inside) menu.close();
+      });
+    }
+  }
+
+  if (!btn || !pre) return;
+  var status = document.getElementById('copyStatus');
+  var timer = null;
+  function markDone() {
+    btn.textContent = '已复制';
+    btn.classList.add('copied');
+    if (status) status.textContent = '命令已复制到剪贴板';
+    if (timer) clearTimeout(timer);
+    timer = setTimeout(function () {
+      btn.textContent = '复制命令';
+      btn.classList.remove('copied');
+      if (status) status.textContent = '';
+    }, 1600);
+  }
+  function fallbackCopy() {
     var range = document.createRange();
-    range.selectNodeContents(code);
+    range.selectNodeContents(pre);
     var sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(range);
-    feedback('已选中，按 Ctrl+C 复制');
-    return true;
+    try { document.execCommand('copy'); markDone(); } catch (e) {}
+    sel.removeAllRanges();
   }
   btn.addEventListener('click', function () {
-    var text = code.innerText;
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () {
-        feedback('已复制');
-      }, legacyCopy);
+    var text = pre.innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(markDone, fallbackCopy);
     } else {
-      legacyCopy();
+      fallbackCopy();
     }
   });
 })();

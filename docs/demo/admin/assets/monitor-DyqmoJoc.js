@@ -1,0 +1,1 @@
+import{v as e}from"./main-B6wS-7MI.js";function t(){return e.get(`/monitor/realtime`)}function n(t){return e.post(`/monitor/session/hangup?channel=${encodeURIComponent(t)}`)}export{n,t};

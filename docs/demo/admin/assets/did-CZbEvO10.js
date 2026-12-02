@@ -1,0 +1,1 @@
+import{v as e}from"./main-B6wS-7MI.js";function t(t){return e.get(`/did/page`,t)}function n(t){return e.post(`/did`,t)}function r(t){return e.put(`/did`,t)}function i(t){return e.delete(`/did/${t}`)}function a(t,n){return e.post(`/did/${t}/enabled`,void 0,{params:{enabled:n}})}function o(t){return e.get(`/did/check`,t)}export{i as a,t as i,o as n,r as o,n as r,a as t};

@@ -197,3 +197,6 @@ tmp-verify/
 !/docs/index.html
 !/docs/README.md
 !/docs/README.en.md
+# 演示站构建产物（后台 admin + H5 软电话）：入库静态产物，两站同源发布
+!/docs/demo/
+!/docs/demo/**

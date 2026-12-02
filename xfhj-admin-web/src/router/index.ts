@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHashHistory, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { getToken } from '@/utils/auth'
 
 const routes: RouteRecordRaw[] = [
@@ -216,7 +216,12 @@ const routes: RouteRecordRaw[] = [
 ]
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  // demo 构建走 hash 路由：静态托管（GitHub Pages）没有 SPA fallback，
+  // history 模式深链刷新会 404；hash 路由刷新永远落在 index.html
+  history:
+    import.meta.env.VITE_DEMO === 'true'
+      ? createWebHashHistory(import.meta.env.BASE_URL)
+      : createWebHistory(import.meta.env.BASE_URL),
   routes
 })
 

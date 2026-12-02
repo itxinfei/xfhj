@@ -1,0 +1,8 @@
+import{v as e,w as t}from"./main-B6wS-7MI.js";function n(t){let n=t?`?seatId=${t}`:``;return e.get(`/call-control/live${n}`)}function r(t){return e.post(`/call-control/originate`,t)}function i(t){return e.post(`/call-control/${t}/hangup`)}function a(t,n){return e.post(`/call-control/${t}/transfer`,{target:n})}function o(t,n){return e.post(`/call-control/${t}/consult`,{target:n})}function s(t){return e.post(`/call-control/${t}/consult/complete`)}function c(t){return e.post(`/call-control/${t}/consult/cancel`)}function l(t,n){return e.post(`/call-control/${t}/conference`,{target:n})}function u(t){return e.post(`/call-control/${t}/conference/end`)}async function d(e,n){let r=t(),i=await fetch(`/api/xfhj-aster/call-control/stream`,{method:`GET`,headers:{Authorization:`jpower ${r}`,Accept:`text/event-stream`},cache:`no-store`,signal:n});if(!i.ok)throw Error(`SSE 连接失败: HTTP ${i.status}`);if(!i.body)throw Error(`SSE 连接没有响应体`);let a=i.body.getReader(),o=new TextDecoder,s=``;for(;;){let{done:t,value:n}=await a.read();if(t)return;s+=o.decode(n,{stream:!0}),s=s.replace(/\r\n/g,`
+`);let r=s.indexOf(`
+
+`);for(;r>=0;){let t=s.slice(0,r);s=s.slice(r+2);let n=`message`,i=[];for(let e of t.split(`
+`))e.startsWith(`event:`)?n=e.slice(6).trim():e.startsWith(`data:`)&&i.push(e.slice(5).trim());if(n===`call`&&i.length)try{e(JSON.parse(i.join(`
+`)))}catch{}r=s.indexOf(`
+
+`)}}}function f(t){return e.post(`/call-control/${t}/hold`)}function p(t){return e.post(`/call-control/${t}/unhold`)}function m(t,n,r){return e.post(`/call-control/${t}/monitor?mode=${n}&supervisorSeat=${r}`)}export{u as a,f as c,d,a as f,o as i,m as l,s as n,n as o,p,l as r,i as s,c as t,r as u};

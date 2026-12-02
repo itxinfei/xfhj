@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>心飞呼叫中心 · H5 软电话</title>
+    <script type="module" crossorigin src="/xfhj/demo/admin/assets/softphone-DbRX3e33.js"></script>
+    <link rel="modulepreload" crossorigin href="/xfhj/demo/admin/assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="stylesheet" crossorigin href="/xfhj/demo/admin/assets/softphone-CB1wOYn_.css">
+  </head>
+  <body>
+    <main class="phone">
+      <header class="phone-head">
+        <div>
+          <p class="eyebrow">XF HJ · WEBRTC</p>
+          <h1>H5 软电话</h1>
+        </div>
+        <span id="online" class="pill pill-off">未注册</span>
+      </header>
+
+      <section class="card">
+        <h2>接入配置</h2>
+        <div class="grid">
+          <label>API 地址<input id="apiBase" value="/api" autocomplete="off" /></label>
+          <label>坐席 ID<input id="seatId" value="114999725355000111" inputmode="numeric" /></label>
+        </div>
+        <label>登录令牌<textarea id="token" rows="2" placeholder="粘贴 jpower token，或通过 ?token= 传入"></textarea></label>
+        <div class="row">
+          <button id="load" class="primary">拉取接入配置</button>
+          <button id="register" disabled>注册分机</button>
+        </div>
+        <p id="configHint" class="hint">先拉取配置，页面不会保存密码。</p>
+      </section>
+
+      <section class="card">
+        <h2>拨号</h2>
+        <div class="row">
+          <input id="target" class="target" inputmode="tel" placeholder="输入分机号，如 2002" />
+          <button id="call" class="primary" disabled>呼叫</button>
+          <button id="answer" disabled>接听</button>
+          <button id="hangup" disabled>挂断</button>
+        </div>
+        <div class="row switch-row">
+          <label class="switch"><input id="useWss" type="checkbox" checked /> 使用 wss（生产）</label>
+          <span id="serverHint" class="hint">等待配置</span>
+        </div>
+        <p id="callState" class="call-state">空闲</p>
+      </section>
+
+      <section class="card">
+        <h2>事件</h2>
+        <pre id="log" class="log">等待注册…</pre>
+      </section>
+
+      <audio id="remoteAudio" autoplay playsinline></audio>
+    </main>
+  </body>
+</html>
