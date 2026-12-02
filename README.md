@@ -20,12 +20,12 @@
     <b>GitHub Pages</b>
     <a href="https://itxinfei.github.io/xfhj/"><b>🌐 官网</b></a> ·
     <a href="https://itxinfei.github.io/xfhj/demo/admin/"><b>🖥 后台演示</b></a> ·
-    <a href="https://itxinfei.github.io/xfhj/demo/admin/softphone.html"><b>📞 H5 软电话</b></a>
+    <a href="https://itxinfei.github.io/xfhj/demo/admin/softphone"><b>📞 H5 软电话</b></a>
     <br>
     <b>Cloudflare</b>
     <a href="https://itxinfei-xfhj.pages.dev/xfhj/"><b>🌐 官网</b></a> ·
     <a href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/"><b>🖥 后台演示</b></a> ·
-    <a href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/softphone.html"><b>📞 H5 软电话</b></a>
+    <a href="https://itxinfei-xfhj.pages.dev/xfhj/demo/admin/softphone"><b>📞 H5 软电话</b></a>
   </p>
 
   <p>
@@ -159,7 +159,7 @@ Stop-Process -Name MicroSIP
 
 只做呼入呼出和盲转的坐席选单通话；要做咨询转、会议、多路同时接听，保留 Call Manager。多出来的那个窗口是 MicroSIP 自带的通话管理器，不是第三方插件。
 
-坐席侧无软电话也能用：浏览器打开 `xfhj-admin-web/softphone.html`，拉取接入配置、点注册，麦克风授权后直接在网页里接听，凭据与桌面软电话是两套、互不冲突。
+坐席侧无软电话也能用：浏览器打开 `xfhj-admin-web/softphone`，拉取接入配置、点注册，麦克风授权后直接在网页里接听，凭据与桌面软电话是两套、互不冲突。
 
 ## 六、适合这些场景
 
